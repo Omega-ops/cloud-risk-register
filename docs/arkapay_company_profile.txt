@@ -1,0 +1,103 @@
+ArkaPay Technologies - Company, Scope and System Context
+========================================================
+Portfolio exercise. All data in this project is synthetic.
+As-of date for this review: 2026-12-17.
+
+1. Company
+ArkaPay Technologies is a B2B FinTech and AI payment risk SaaS provider.
+- Legal entities:
+  - ArkaPay Technologies Pvt. Ltd. (India HQ, Bengaluru)
+  - ArkaPay SG Pte. Ltd. (APAC hub, Singapore)
+  -   ArkaPay EU OÜ (EU subsidiary, Tallinn, Estonia)
+- Staff: 215 full-time employees + 25 external contractors.
+- Stage: Series B, 24M USD raised, 21.5M USD ARR.
+- Volume: about 1.7B USD annualized B2B payment volume, 365 merchants.
+- Locations:
+  - Bengaluru (155): Core Engineering, AI/ML Research, SecOps, Product, Global Ops
+  - Singapore (30): APAC Commercial, ASEAN partnerships, Regional Compliance & Risk
+  - Tallinn (30): EU Sales, Customer Success, EU Data Governance
+
+2. Products in scope
+P1 ArkaCheckout - Embedded payment gateway and treasury API. White-label checkout
+   SDK and cross-border vendor payout rails across India, ASEAN and the EU.
+   Data: cardholder metadata, bank/UPI/PayNow tokens, merchant tax IDs, settlement logs.
+   Drivers: PCI DSS v4.0, SOC 2 Type II, ISO/IEC 27001:2022, Singapore PSA,
+   MAS TRM Guidelines and MAS Cyber Hygiene Notice (FSM-N06, formerly Notice 655).
+P2 ArkaShield AI - Real-time fraud and transaction risk engine. ML and agentic
+   risk-triage API, scores in under 45 ms, freezes suspicious payouts, drafts
+   SAR/STR investigator summaries.
+   Data: behavioural telemetry, IP/device fingerprints, payment graphs, merchant risk scores.
+   Drivers: ISO/IEC 42001, EU AI Act, MAS AI risk guidance, IMDA AI Verify and
+   Model AI Governance Framework for Agentic AI.
+P3 ArkaKYC - Automated merchant and user onboarding. Document verification and
+   biometric liveness API with computer vision and LLM document parsing.
+   Data: masked Aadhaar/PAN, Singapore NRIC/FIN and ACRA filings, EU passports, selfies.
+   Drivers: India DPDP Act, GDPR, Singapore PDPA (3 calendar-day breach notice,
+   NRIC authentication ban from 2027-01-01), DPO accountability, cross-border transfers.
+
+3. Cloud and tooling
+- AWS regions by data residency:
+  - ap-south-1 Mumbai (India)
+  - ap-southeast-1 Singapore (ASEAN)
+  - eu-central-1 Frankfurt (EU)
+- GitHub Enterprise: 48 repositories, GitHub Actions, Terraform.
+- Okta for SSO and MFA, Google Workspace, Jamf and Intune for endpoints.
+- Third parties: AWS, Stripe Connect, Snowflake, OpenAI, Anthropic, Salesforce,
+  Zendesk, VeriDoc India (KYC OCR), SingCloud Auth Pte. Ltd. (SG KYC sub-processor),
+  NoteFlow AI (shadow AI, sales, unapproved).
+
+4. Trust boundaries and assets
+Zone A - Public edge:
+  API Gateway and WAF, Auth Service (OIDC), merchant portals (ArkaKYC),
+  ArkaCheckout checkout SDK endpoints, ArkaShield scoring API.
+Zone B - Application (private subnets, Kubernetes):
+  Ledger and payments services, ArkaShield inference service, ArkaKYC
+  verification service, reconciliation workers, Kafka event bus.
+Zone C - Data and crypto:
+  RDS PostgreSQL ledger and KYC stores in each region, S3 buckets (KYC vaults,
+  statements, settlement logs, data-science buckets), KMS CMKs, secrets manager.
+Zone D - Build, operations and AI:
+  GitHub Enterprise and CI/CD, ECR, IAM roles, Okta admin plane, CloudTrail and
+  log archive, SIEM, AI/ML training and model registry, Snowflake warehouse.
+
+Assets:
+A1  API Gateway and WAF (Zone A)
+A2  Auth Service / Okta tenant + OIDC (Zone A, D)
+A3  Merchant portals and ArkaCheckout SDK (Zone A)
+A4  ArkaShield AI scoring and agentic triage service (Zone B, D)
+A5  ArkaKYC verification service and OCR pipeline (Zone B)
+A6  Ledger and payments services, container images (Zone B)
+A7  RDS PostgreSQL ledger and KYC stores, 3 regions (Zone C)
+A8  S3 KYC vaults and statement buckets, 3 regions (Zone C)
+A9  Data-science / AI training data and model registry (Zone C, D)
+A10 KMS keys and secrets (Zone C)
+A11 GitHub Enterprise org, 48 repos, CI/CD pipeline, ECR (Zone D)
+A12 Okta identities, admin accounts, IAM roles (Zone D)
+A13 CloudTrail, application audit logs, SIEM, log archive (Zone D)
+A14 Snowflake analytics warehouse, eu-central-1 and ap-southeast-1 (Zone D)
+
+5. Current drivers and pressures
+- MAS TRM / outsourcing: 2.8M USD payment-rail deal with two Tier-1 Singapore
+  banks. Banks require annual pen test reports, immutable backup verification and
+  proof of all six MAS Cyber Hygiene areas.
+- Singapore PDPA NRIC cutoff 2027-01-01: 14 legacy merchant portals still allow
+  NRIC-based lookup/authentication in ArkaKYC.
+- India DPDP Act enforcement from May 2027 (penalties up to INR 250 crore):
+  three Indian banks paused ArkaKYC renewals until ArkaPay shows interoperable
+  consent logging, AES-256 at rest in ap-south-1 and automated erasure.
+- EU AI Act and procurement: 3.2M USD EU pipeline blocked until AI impact
+  assessments and ISO/IEC 42001 alignment exist for ArkaShield AI.
+- SOC 2 Type II fieldwork in 90 days. Last year's Type I exceptions:
+  delayed contractor access revocation and unencrypted S3 staging buckets.
+
+6. Scope of this GRC project
+- Risk register: 18 risks across all 3 products and 3 regions, 5x5 scoring,
+  inherent and residual ratings, control mapping.
+- Control catalog: 27 controls mapped to free frameworks (MAS TRM, MAS Cyber
+  Hygiene FSM-N06/Notice 655, ISO/IEC 27001:2022 Annex A, SOC 2 TSC, ISO/IEC 42001,
+  EU AI Act, IMDA AI Verify / Agentic AI framework, India DPDP Act, GDPR,
+  Singapore PDPA, NIST CSF 2.0, CIS Controls v8, PCI DSS v4.0).
+- CCM: 23 Python checks that read synthetic JSON evidence exports, set each control
+  to PASS or FAIL, and re-rate residual risk when a mapped control fails.
+- Outputs: CLI summary, Markdown report, CSV exports and an Excel workbook
+  (all generated with the Python standard library).

@@ -1,0 +1,23 @@
+{
+  "collected_at": "2026-12-14T07:10:00Z",
+  "source": "AWS Config, VPC security group export, GuardDuty and WAF configuration (3 regions)",
+  "security_groups": [
+    {"id": "sg-edge-alb-in", "region": "ap-south-1", "purpose": "public ALB", "ingress": [{"protocol": "tcp", "port": 443, "cidr": "0.0.0.0/0"}]},
+    {"id": "sg-edge-alb-sg", "region": "ap-southeast-1", "purpose": "public ALB", "ingress": [{"protocol": "tcp", "port": 443, "cidr": "0.0.0.0/0"}]},
+    {"id": "sg-edge-alb-eu", "region": "eu-central-1", "purpose": "public ALB", "ingress": [{"protocol": "tcp", "port": 443, "cidr": "0.0.0.0/0"}]},
+    {"id": "sg-app-in", "region": "ap-south-1", "purpose": "application", "ingress": [{"protocol": "tcp", "port": 8443, "source_sg": "sg-edge-alb-in"}]},
+    {"id": "sg-app-sg", "region": "ap-southeast-1", "purpose": "application", "ingress": [{"protocol": "tcp", "port": 8443, "source_sg": "sg-edge-alb-sg"}]},
+    {"id": "sg-app-eu", "region": "eu-central-1", "purpose": "application", "ingress": [{"protocol": "tcp", "port": 8443, "source_sg": "sg-edge-alb-eu"}]},
+    {"id": "sg-data-in", "region": "ap-south-1", "purpose": "RDS PostgreSQL", "ingress": [{"protocol": "tcp", "port": 5432, "source_sg": "sg-app-in"}]},
+    {"id": "sg-data-sg", "region": "ap-southeast-1", "purpose": "RDS PostgreSQL", "ingress": [{"protocol": "tcp", "port": 5432, "source_sg": "sg-app-sg"}]},
+    {"id": "sg-data-eu", "region": "eu-central-1", "purpose": "RDS PostgreSQL", "ingress": [{"protocol": "tcp", "port": 5432, "source_sg": "sg-app-eu"}]},
+    {"id": "sg-bastion-in", "region": "ap-south-1", "purpose": "break-glass bastion", "ingress": [{"protocol": "tcp", "port": 22, "source_sg": "sg-vpn-in"}]}
+  ],
+  "guardduty": [
+    {"region": "ap-south-1", "enabled": true},
+    {"region": "ap-southeast-1", "enabled": true},
+    {"region": "eu-central-1", "enabled": true}
+  ],
+  "waf": {"enabled": true, "attached_to": ["api.arkapay.example", "partner.arkapay.example", "checkout.arkapay.example"]},
+  "vpc_flow_logs_enabled": true
+}

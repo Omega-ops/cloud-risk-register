@@ -1,0 +1,35 @@
+{
+  "collected_at": "2026-12-14T06:20:00Z",
+  "source": "AWS Config advanced query and S3 / RDS / KMS inventory across ap-south-1, ap-southeast-1, eu-central-1",
+  "s3_buckets": [
+    {"name": "arkapay-kyc-vault-prod-in", "region": "ap-south-1", "environment": "prod", "owner": "arkakyc", "encryption": "aws:kms", "kms_key": "alias/arkapay-kyc-in", "public_access_block": true, "object_lock": true, "holds_kyc_images": true, "approved_kyc_export_target": true},
+    {"name": "arkapay-kyc-vault-prod-sg", "region": "ap-southeast-1", "environment": "prod", "owner": "arkakyc", "encryption": "aws:kms", "kms_key": "alias/arkapay-kyc-sg", "public_access_block": true, "object_lock": true, "holds_kyc_images": true, "approved_kyc_export_target": true},
+    {"name": "arkapay-kyc-vault-prod-eu", "region": "eu-central-1", "environment": "prod", "owner": "arkakyc", "encryption": "aws:kms", "kms_key": "alias/arkapay-kyc-eu", "public_access_block": true, "object_lock": true, "holds_kyc_images": true, "approved_kyc_export_target": true},
+    {"name": "arkapay-kyc-images-staging", "region": "ap-southeast-1", "environment": "staging", "owner": "arkakyc", "encryption": "none", "kms_key": null, "public_access_block": true, "object_lock": false, "holds_kyc_images": true, "approved_kyc_export_target": false},
+    {"name": "arkapay-staging-assets-eu", "region": "eu-central-1", "environment": "staging", "owner": "platform", "encryption": "none", "kms_key": null, "public_access_block": true, "object_lock": false, "holds_kyc_images": false, "approved_kyc_export_target": false},
+    {"name": "ds-kyc-images-temp", "region": "ap-south-1", "environment": "dev", "owner": "ai-data-science", "encryption": "none", "kms_key": null, "public_access_block": true, "object_lock": false, "holds_kyc_images": true, "approved_kyc_export_target": false},
+    {"name": "arkapay-statements-in", "region": "ap-south-1", "environment": "prod", "owner": "arkacheckout", "encryption": "aws:kms", "kms_key": "alias/arkapay-statements-in", "public_access_block": true, "object_lock": true, "holds_kyc_images": false, "approved_kyc_export_target": false},
+    {"name": "arkapay-statements-sg", "region": "ap-southeast-1", "environment": "prod", "owner": "arkacheckout", "encryption": "aws:kms", "kms_key": "alias/arkapay-statements-sg", "public_access_block": true, "object_lock": true, "holds_kyc_images": false, "approved_kyc_export_target": false},
+    {"name": "arkapay-settlement-logs-eu", "region": "eu-central-1", "environment": "prod", "owner": "arkacheckout", "encryption": "aws:kms", "kms_key": "alias/arkapay-settlement-eu", "public_access_block": true, "object_lock": true, "holds_kyc_images": false, "approved_kyc_export_target": false},
+    {"name": "arkapay-payout-docs-eu", "region": "ap-south-1", "environment": "prod", "owner": "arkacheckout", "encryption": "aws:kms", "kms_key": "alias/arkapay-statements-in", "public_access_block": true, "object_lock": true, "holds_kyc_images": false, "holds_eu_personal_data": true, "declared_residency": "eu-central-1", "approved_kyc_export_target": false},
+    {"name": "arkapay-log-archive", "region": "ap-south-1", "environment": "prod", "owner": "security", "encryption": "aws:kms", "kms_key": "alias/arkapay-logs", "public_access_block": true, "object_lock": true, "holds_kyc_images": false, "approved_kyc_export_target": false}
+  ],
+  "rds_instances": [
+    {"name": "arkapay-ledger-in", "region": "ap-south-1", "environment": "prod", "encrypted": true, "kms_key": "alias/arkapay-rds-in", "publicly_accessible": false},
+    {"name": "arkapay-kyc-in", "region": "ap-south-1", "environment": "prod", "encrypted": true, "kms_key": "alias/arkapay-rds-in", "publicly_accessible": false},
+    {"name": "arkapay-ledger-sg", "region": "ap-southeast-1", "environment": "prod", "encrypted": true, "kms_key": "alias/arkapay-rds-sg", "publicly_accessible": false},
+    {"name": "arkapay-ledger-eu", "region": "eu-central-1", "environment": "prod", "encrypted": true, "kms_key": "alias/arkapay-rds-eu", "publicly_accessible": false}
+  ],
+  "kms_keys": [
+    {"alias": "alias/arkapay-kyc-in", "region": "ap-south-1", "rotation_enabled": true, "key_origin": "AWS_KMS"},
+    {"alias": "alias/arkapay-kyc-sg", "region": "ap-southeast-1", "rotation_enabled": true, "key_origin": "AWS_KMS"},
+    {"alias": "alias/arkapay-kyc-eu", "region": "eu-central-1", "rotation_enabled": true, "key_origin": "AWS_KMS"},
+    {"alias": "alias/arkapay-rds-in", "region": "ap-south-1", "rotation_enabled": true, "key_origin": "AWS_KMS"},
+    {"alias": "alias/arkapay-rds-sg", "region": "ap-southeast-1", "rotation_enabled": true, "key_origin": "AWS_KMS"},
+    {"alias": "alias/arkapay-rds-eu", "region": "eu-central-1", "rotation_enabled": true, "key_origin": "AWS_KMS"},
+    {"alias": "alias/arkapay-statements-in", "region": "ap-south-1", "rotation_enabled": true, "key_origin": "AWS_KMS"},
+    {"alias": "alias/arkapay-statements-sg", "region": "ap-southeast-1", "rotation_enabled": true, "key_origin": "AWS_KMS"},
+    {"alias": "alias/arkapay-settlement-eu", "region": "eu-central-1", "rotation_enabled": true, "key_origin": "AWS_KMS"},
+    {"alias": "alias/arkapay-logs", "region": "ap-south-1", "rotation_enabled": true, "key_origin": "AWS_KMS"}
+  ]
+}

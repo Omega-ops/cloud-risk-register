@@ -1,0 +1,25 @@
+{
+  "collected_at": "2026-12-14T06:10:00Z",
+  "source": "GitHub Enterprise Cloud organization API and audit log stream",
+  "org": "arkapay-technologies",
+  "total_repos": 48,
+  "summary": {
+    "repos_with_branch_protection": 48,
+    "repos_requiring_signed_commits": 48,
+    "repos_with_secret_scanning": 48,
+    "repos_with_push_protection": 48,
+    "repos_with_code_scanning": 46,
+    "open_secret_scanning_alerts": 0,
+    "open_critical_code_scanning_alerts": 0,
+    "outside_collaborators_active": 6
+  },
+  "open_secret_alerts": [],
+  "sample_repos": [
+    {"name": "ledger-api", "visibility": "private", "default_branch": "main", "branch_protection": true, "signed_commits": true, "secret_scanning": true, "push_protection": true, "code_scanning": true},
+    {"name": "arkakyc-verification", "visibility": "private", "default_branch": "main", "branch_protection": true, "signed_commits": true, "secret_scanning": true, "push_protection": true, "code_scanning": true},
+    {"name": "arkashield-scoring", "visibility": "private", "default_branch": "main", "branch_protection": true, "signed_commits": true, "secret_scanning": true, "push_protection": true, "code_scanning": true},
+    {"name": "arkacheckout-sdk", "visibility": "private", "default_branch": "main", "branch_protection": true, "signed_commits": true, "secret_scanning": true, "push_protection": true, "code_scanning": true},
+    {"name": "infra-terraform", "visibility": "private", "default_branch": "main", "branch_protection": true, "signed_commits": true, "secret_scanning": true, "push_protection": true, "code_scanning": true},
+    {"name": "ds-training-pipelines", "visibility": "private", "default_branch": "main", "branch_protection": true, "signed_commits": true, "secret_scanning": true, "push_protection": true, "code_scanning": false}
+  ]
+}

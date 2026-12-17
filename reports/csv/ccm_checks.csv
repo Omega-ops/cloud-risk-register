@@ -1,0 +1,24 @@
+id,control,area,title,status,evidence,summary
+CCM-01,C-01,Identity and access,No shared admin accounts; admin count within limit,FAIL,okta_identity.json,"2 shared or generic admin accounts: platform-admins@arkapay.example, okta-admin-shared@arkapay.example"
+CCM-02,C-02,Identity and access,MFA enrolled for every active account,FAIL,okta_identity.json,"2 active accounts have no MFA: kiran.ext@contractor.arkapay.example, dinesh.ext@contractor.arkapay.example (2 of 240 active accounts in the full population)"
+CCM-03,C-03,Identity and access,Contractor access revoked within 24 hours of end date,FAIL,okta_identity.json,2 of 4 sampled contractor exits took longer than 24h
+CCM-04,C-04,Identity and access,No active account dormant for more than 90 days,PASS,okta_identity.json,No dormant accounts; oldest sign-in is 88 days
+CCM-05,C-05,Change management,All repositories protect the default branch and scan secrets,PASS,github_org.json,"48/48 repos have branch protection, signed commits, secret scanning and push protection"
+CCM-06,C-05,Change management,No open secret-scanning or critical code-scanning alerts,PASS,github_org.json,"0 open secret alerts, 0 open critical code alerts"
+CCM-07,C-06,Data protection,Production and staging storage is encrypted and not public,FAIL,aws_storage.json,"bucket arkapay-kyc-images-staging (ap-southeast-1, staging) has encryption=none; bucket arkapay-staging-assets-eu (eu-central-1, staging) has encryption=none"
+CCM-08,C-07,Data protection,KYC images only stored or exported to approved encrypted vaults,FAIL,aws_storage.json,"arkapay-kyc-images-staging (staging): not an approved KYC vault, unencrypted, no object lock; ds-kyc-images-temp (dev): not an approved KYC vault, unencrypted, no object lock"
+CCM-09,C-08,Data protection,Personal data stored in the declared region,FAIL,aws_storage.json,bucket arkapay-payout-docs-eu declared eu-central-1 but located in ap-south-1
+CCM-10,C-09,Privacy,Consent export and automated erasure work in all regions,FAIL,arkakyc_privacy.json,"consent log is not exportable in an interoperable format (India bank blocker); erasure is manual (37 tickets last quarter, median 12 days); erasure does not cover backups"
+CCM-11,C-10,Privacy,No merchant portal uses NRIC numbers for lookup or authentication,FAIL,arkakyc_portals.json,14 of 52 Singapore portals still have NRIC authentication enabled (cutoff Singapore PDPA NRIC authentication restriction effective 2027-01-01)
+CCM-12,C-11,AI governance,"Automated actions have a human-override SLA, API and tested kill switch",FAIL,arkashield_ai.json,auto_freeze has no documented human-override SLA (measured median override 55 min)
+CCM-13,C-12,AI governance,Every production model has a model card and completed impact assessment,FAIL,arkashield_ai.json,"merchant-risk-llm-v3 (EU): no model card, AI impact assessment missing"
+CCM-14,C-13,AI governance,Drift and bias tests run within 90 days and false-positive gap <= 2.0,FAIL,arkashield_ai.json,"fraud-score-v7-sg (SG): drift test 120 days ago, bias test 120 days ago, false-positive gap 3.8 points (limit 2.0)"
+CCM-15,C-14,AI governance,"Agentic actions are rate-limited, logged with reason codes and have a tested kill switch",PASS,arkashield_ai.json,"Action logging, reason codes, rate limit 50/h, review queue and kill switch test 20 days ago"
+CCM-16,C-15,Third-party risk,Tier 1 vendors hold a current SOC 2 Type II or ISO 27001 report,FAIL,vendors.json,VeriDoc India: attestation expired on 2026-10-17
+CCM-17,C-16,Third-party risk,Tier 1 sub-processors have a breach-notice cascade clause of 24 hours or less,FAIL,vendors.json,"SingCloud Auth Pte. Ltd.: no breach-notification cascade clause, no breach notice time"
+CCM-18,C-17,Third-party risk,No unapproved AI tools are in use with company data,FAIL,vendors.json,Shadow AI in use: NoteFlow AI
+CCM-19,C-18,Network,No admin or database port open to 0.0.0.0/0; GuardDuty and WAF in all regions,PASS,aws_network.json,No public admin/DB ports; GuardDuty and WAF enabled in all 3 regions
+CCM-20,C-19,Vulnerability management,Critical fixes within 14 days and high fixes within 30 days,PASS,patching_malware.json,0 critical findings past SLA; 4 open high within 30-day window
+CCM-21,C-20,Endpoint security,EDR/Defender coverage is 100% on servers and laptops,PASS,patching_malware.json,100% coverage on 232 endpoints and servers; last scan 6 days ago
+CCM-22,C-21,Logging and monitoring,"Org CloudTrail in all regions, immutable archive and enabled alert rules",PASS,logging_backup.json,"Org trail in 3 regions, validation on, object lock on, 5 alert rules enabled"
+CCM-23,C-22,Resilience,"PITR, vault lock in all regions and restore test within 90 days",FAIL,logging_backup.json,"arkapay-ledger-eu (eu-central-1) backup vault has no vault lock; last restore test was 150 days ago on 2026-07-20 (SLA 90 days, scope: arkapay-ledger-in only)"

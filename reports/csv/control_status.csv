@@ -1,0 +1,28 @@
+id,name,domain,type,status,owner,checks,failing_checks
+C-01,Administrative account controls,Identity and access,automated,FAIL,Rohan Kulkarni (CISO),CCM-01,CCM-01
+C-02,MFA on all workforce and contractor accounts,Identity and access,automated,FAIL,Rohan Kulkarni (CISO),CCM-02,CCM-02
+C-03,Contractor and leaver access revocation within 24 hours,Identity and access,automated,FAIL,Neha Verma (Head of People & Corporate IT),CCM-03,CCM-03
+C-04,Dormant account review,Identity and access,automated,PASS,Neha Verma (Head of People & Corporate IT),CCM-04,
+C-05,"Secure SDLC: branch protection, signed commits, secret scanning",Change management,automated,PASS,Karthik Subramanian (Principal DevOps / Cloud Lead),CCM-05 CCM-06,
+C-06,Encryption at rest with KMS customer-managed keys,Data protection,automated,FAIL,Karthik Subramanian (Principal DevOps / Cloud Lead),CCM-07,CCM-07
+C-07,KYC image export and storage controls,Data protection,automated,FAIL,Dr. Siddharth Menon (Head of AI/ML),CCM-08,CCM-08
+C-08,Data residency and cross-border transfer mapping,Data protection,automated,FAIL,Vikram Desai (General Counsel & Global DPO),CCM-09,CCM-09
+C-09,"Consent capture, interoperable log and automated erasure",Privacy,automated,FAIL,Vikram Desai (General Counsel & Global DPO),CCM-10,CCM-10
+C-10,NRIC numbers removed from authentication and lookup,Privacy,automated,FAIL,"Priya Sharma (VP Product), Marcus Tan (VP APAC)",CCM-11,CCM-11
+C-11,Human oversight of automated account and payout decisions,AI governance,automated,FAIL,Dr. Siddharth Menon (Head of AI/ML),CCM-12,CCM-12
+C-12,AI system documentation and impact assessment,AI governance,automated,FAIL,Dr. Siddharth Menon (Head of AI/ML),CCM-13,CCM-13
+C-13,"AI drift, bias and accuracy monitoring",AI governance,automated,FAIL,Dr. Siddharth Menon (Head of AI/ML),CCM-14,CCM-14
+C-14,Agentic action guardrails and tamper-evident logging,AI governance,automated,PASS,Dr. Siddharth Menon (Head of AI/ML),CCM-15,
+C-15,Vendor security attestation currency,Third-party risk,automated,FAIL,Rohan Kulkarni (CISO),CCM-16,CCM-16
+C-16,"Vendor contracts: DPA, breach-notice cascade and data intermediary terms",Third-party risk,automated,FAIL,Vikram Desai (General Counsel & Global DPO),CCM-17,CCM-17
+C-17,Approved AI tool register and shadow AI detection,Third-party risk,automated,FAIL,Rohan Kulkarni (CISO),CCM-18,CCM-18
+C-18,Network perimeter defence and segmentation,Network,automated,PASS,Karthik Subramanian (Principal DevOps / Cloud Lead),CCM-19,
+C-19,Security patching within risk-based SLA,Vulnerability management,automated,PASS,Rohan Kulkarni (CISO),CCM-20,
+C-20,Malware protection on servers and endpoints,Endpoint security,automated,PASS,Neha Verma (Head of People & Corporate IT),CCM-21,
+C-21,Immutable audit logging and alerting,Logging and monitoring,automated,PASS,Rohan Kulkarni (CISO),CCM-22,
+C-22,"Backup, immutable recovery and restore testing",Resilience,automated,FAIL,Karthik Subramanian (Principal DevOps / Cloud Lead),CCM-23,CCM-23
+C-23,Annual penetration test and assurance reporting,Assurance,manual,MANUAL,Rohan Kulkarni (CISO),,
+C-24,Risk governance and quarterly register review,Governance,manual,MANUAL,"Ananya Rao (CEO), Rohan Kulkarni (CISO)",,
+C-25,PCI DSS v4.0 scope and cardholder data protection,Compliance,manual,MANUAL,Rohan Kulkarni (CISO),,
+C-26,Security awareness and phishing training for staff and contractors,People,manual,MANUAL,Neha Verma (Head of People & Corporate IT),,
+C-27,Written secure configuration standards per system,Configuration,manual,MANUAL,Karthik Subramanian (Principal DevOps / Cloud Lead),,

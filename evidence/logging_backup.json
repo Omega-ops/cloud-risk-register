@@ -1,0 +1,30 @@
+{
+  "collected_at": "2026-12-14T07:30:00Z",
+  "source": "CloudTrail organization export, S3 log archive config, AWS Backup, restore test log",
+  "cloudtrail": {
+    "organization_trail": true,
+    "enabled_regions": ["ap-south-1", "ap-southeast-1", "eu-central-1"],
+    "log_file_validation": true,
+    "log_archive_bucket": "arkapay-log-archive",
+    "archive_object_lock": true,
+    "archive_public_access_block": true,
+    "retention_days": 2557,
+    "alert_rules": [
+      {"name": "iam-policy-change", "enabled": true, "channel": "siem-pager"},
+      {"name": "failed-console-login-burst", "enabled": true, "channel": "siem-pager"},
+      {"name": "break-glass-session", "enabled": true, "channel": "siem-pager"},
+      {"name": "ledger-admin-action", "enabled": true, "channel": "siem-pager"},
+      {"name": "nric-field-access-anomaly", "enabled": true, "channel": "siem-pager"}
+    ],
+    "application_audit_trail": {"enabled": true, "regions": ["ap-south-1", "ap-southeast-1", "eu-central-1"]}
+  },
+  "backups": {
+    "rds": [
+      {"name": "arkapay-ledger-in", "region": "ap-south-1", "environment": "prod", "pitr": true, "vault_lock": true, "cross_region_copy": "ap-southeast-1"},
+      {"name": "arkapay-ledger-sg", "region": "ap-southeast-1", "environment": "prod", "pitr": true, "vault_lock": true, "cross_region_copy": "eu-central-1"},
+      {"name": "arkapay-ledger-eu", "region": "eu-central-1", "environment": "prod", "pitr": true, "vault_lock": false, "cross_region_copy": "ap-southeast-1"}
+    ],
+    "last_restore_test": {"date": "2026-07-20", "days_ago": 150, "result": "success", "scope": "arkapay-ledger-in only"},
+    "restore_test_sla_days": 90
+  }
+}

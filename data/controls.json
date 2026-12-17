@@ -1,0 +1,460 @@
+{
+  "catalog": "ArkaPay Control Catalog v2 (2026-12-17)",
+  "note": "Framework mappings are illustrative portfolio mappings. Verify exact clause text against the official standard before an audit. MAS Cyber Hygiene references use Notice FSM-N06 (from 10 May 2024), which replaced MAS Notice 655 for banks.",
+  "frameworks": {
+    "mas_ch": "MAS Cyber Hygiene Notice (FSM-N06 / Notice 655): 4.1 to 4.6",
+    "mas_trm": "MAS Technology Risk Management Guidelines (Jan 2021)",
+    "iso27001": "ISO/IEC 27001:2022 Annex A",
+    "soc2": "SOC 2 Trust Services Criteria",
+    "iso42001": "ISO/IEC 42001 AI management system",
+    "eu_ai_act": "EU AI Act (Regulation 2024/1689)",
+    "imda": "IMDA AI Verify and Model AI Governance Framework for Agentic AI",
+    "dpdp": "India Digital Personal Data Protection Act 2023",
+    "gdpr": "EU GDPR",
+    "pdpa": "Singapore PDPA 2012",
+    "nist_csf": "NIST CSF 2.0",
+    "cis_v8": "CIS Critical Security Controls v8",
+    "pci_dss": "PCI DSS v4.0"
+  },
+  "controls": [
+    {
+      "id": "C-01",
+      "name": "Administrative account controls",
+      "domain": "Identity and access",
+      "type": "automated",
+      "owner": "Rohan Kulkarni (CISO)",
+      "description": "Admin accounts are named, not shared, limited in number, and separate from normal user accounts.",
+      "ccm_checks": ["CCM-01"],
+      "frameworks": {
+        "mas_ch": "4.1 Administrative accounts",
+        "mas_trm": "Access control",
+        "iso27001": "A.5.15, A.5.18",
+        "soc2": "CC6.1, CC6.3",
+        "nist_csf": "PR.AA-05",
+        "cis_v8": "5.4, 6.8"
+      }
+    },
+    {
+      "id": "C-02",
+      "name": "MFA on all workforce and contractor accounts",
+      "domain": "Identity and access",
+      "type": "automated",
+      "owner": "Rohan Kulkarni (CISO)",
+      "description": "All active Okta users, including contractors and admins, enrol in phishing-resistant or app-based MFA.",
+      "ccm_checks": ["CCM-02"],
+      "frameworks": {
+        "mas_ch": "4.6 Multi-factor authentication",
+        "mas_trm": "Access control",
+        "iso27001": "A.5.17",
+        "soc2": "CC6.1",
+        "nist_csf": "PR.AA-03",
+        "cis_v8": "6.5"
+      }
+    },
+    {
+      "id": "C-03",
+      "name": "Contractor and leaver access revocation within 24 hours",
+      "domain": "Identity and access",
+      "type": "automated",
+      "owner": "Neha Verma (Head of People & Corporate IT)",
+      "description": "Okta, GitHub and AWS access is removed within 24 hours of a contractor or employee end date. Evidence compares HR end dates with Okta deactivation and GitHub removal timestamps.",
+      "ccm_checks": ["CCM-03"],
+      "frameworks": {
+        "mas_trm": "Access control",
+        "iso27001": "A.5.18",
+        "soc2": "CC6.2, CC6.3",
+        "nist_csf": "PR.AA-05",
+        "cis_v8": "5.1, 5.3"
+      }
+    },
+    {
+      "id": "C-04",
+      "name": "Dormant account review",
+      "domain": "Identity and access",
+      "type": "automated",
+      "owner": "Neha Verma (Head of People & Corporate IT)",
+      "description": "Active accounts with no sign-in for more than 90 days are disabled or reviewed.",
+      "ccm_checks": ["CCM-04"],
+      "frameworks": {
+        "mas_trm": "Access control",
+        "iso27001": "A.5.18",
+        "soc2": "CC6.3",
+        "nist_csf": "PR.AA-05",
+        "cis_v8": "5.2"
+      }
+    },
+    {
+      "id": "C-05",
+      "name": "Secure SDLC: branch protection, signed commits, secret scanning",
+      "domain": "Change management",
+      "type": "automated",
+      "owner": "Karthik Subramanian (Principal DevOps / Cloud Lead)",
+      "description": "All 48 GitHub repositories protect the default branch, require signed commits, enable secret scanning and push protection, and have no open critical code-scanning alerts.",
+      "ccm_checks": ["CCM-05", "CCM-06"],
+      "frameworks": {
+        "iso27001": "A.8.25, A.8.28",
+        "soc2": "CC8.1",
+        "nist_csf": "PR.PS-01, PR.DS-02",
+        "cis_v8": "2.1, 16.11"
+      }
+    },
+    {
+      "id": "C-06",
+      "name": "Encryption at rest with KMS customer-managed keys",
+      "domain": "Data protection",
+      "type": "automated",
+      "owner": "Karthik Subramanian (Principal DevOps / Cloud Lead)",
+      "description": "All production and staging S3 buckets and RDS databases are encrypted with AES-256 or KMS CMKs, and block public access.",
+      "ccm_checks": ["CCM-07"],
+      "frameworks": {
+        "iso27001": "A.8.24",
+        "soc2": "CC6.1, C1.1",
+        "dpdp": "s.8(5) reasonable security safeguards",
+        "gdpr": "Art. 32",
+        "pdpa": "s.24",
+        "nist_csf": "PR.DS-01",
+        "cis_v8": "3.11"
+      }
+    },
+    {
+      "id": "C-07",
+      "name": "KYC image export and storage controls",
+      "domain": "Data protection",
+      "type": "automated",
+      "owner": "Dr. Siddharth Menon (Head of AI/ML)",
+      "description": "Production KYC images may only be stored or exported to the three approved regional KYC vaults. Each target must be encrypted and have object lock.",
+      "ccm_checks": ["CCM-08"],
+      "frameworks": {
+        "iso27001": "A.5.34, A.8.12, A.8.24",
+        "soc2": "C1.1",
+        "dpdp": "s.8(5)",
+        "gdpr": "Art. 32",
+        "pdpa": "s.24",
+        "nist_csf": "PR.DS-01, PR.DS-10",
+        "cis_v8": "3.12"
+      }
+    },
+    {
+      "id": "C-08",
+      "name": "Data residency and cross-border transfer mapping",
+      "domain": "Data protection",
+      "type": "automated",
+      "owner": "Vikram Desai (General Counsel & Global DPO)",
+      "description": "Customer personal data stays in the declared region: India in ap-south-1, ASEAN in ap-southeast-1, EU in eu-central-1. Transfer mechanisms cover any approved exception.",
+      "ccm_checks": ["CCM-09"],
+      "frameworks": {
+        "gdpr": "Art. 44-49",
+        "pdpa": "s.26",
+        "dpdp": "s.16",
+        "iso27001": "A.5.34",
+        "soc2": "P6.1",
+        "nist_csf": "PR.DS-01"
+      }
+    },
+    {
+      "id": "C-09",
+      "name": "Consent capture, interoperable log and automated erasure",
+      "domain": "Privacy",
+      "type": "automated",
+      "owner": "Vikram Desai (General Counsel & Global DPO)",
+      "description": "Consent is captured per purpose with notice version. Withdrawal stops processing within 72 hours. Consent log exports in a portable format. Erasure runs as an automated workflow across primary and backup stores.",
+      "ccm_checks": ["CCM-10"],
+      "frameworks": {
+        "dpdp": "s.6 consent, s.8(7) erasure",
+        "gdpr": "Art. 7, Art. 17",
+        "pdpa": "s.13, s.25",
+        "iso27001": "A.5.34, A.8.10",
+        "soc2": "P4.2, P4.3",
+        "nist_csf": "PR.DS-10"
+      }
+    },
+    {
+      "id": "C-10",
+      "name": "NRIC numbers removed from authentication and lookup",
+      "domain": "Privacy",
+      "type": "automated",
+      "owner": "Priya Sharma (VP Product), Marcus Tan (VP APAC)",
+      "description": "No merchant portal or ArkaKYC flow uses Singapore NRIC/FIN for account lookup or authentication. Deadline: 2027-01-01. Alternative identifiers are issued to the 14 legacy portals.",
+      "ccm_checks": ["CCM-11"],
+      "frameworks": {
+        "pdpa": "PDPC NRIC advisory; restriction from 2027-01-01",
+        "iso27001": "A.5.17, A.8.26",
+        "soc2": "CC6.1",
+        "nist_csf": "PR.AA-03",
+        "cis_v8": "6.5"
+      }
+    },
+    {
+      "id": "C-11",
+      "name": "Human oversight of automated account and payout decisions",
+      "domain": "AI governance",
+      "type": "automated",
+      "owner": "Dr. Siddharth Menon (Head of AI/ML)",
+      "description": "Every automated action has a documented human-override SLA, a working override API and an on-call path. The kill switch is tested quarterly. Measured override time is tracked against the SLA.",
+      "ccm_checks": ["CCM-12"],
+      "frameworks": {
+        "eu_ai_act": "Art. 14 human oversight, Art. 26 deployer obligations",
+        "imda": "Model AI Governance Framework for Agentic AI - human oversight",
+        "iso42001": "Operational controls - human oversight",
+        "mas_trm": "AI risk management",
+        "nist_csf": "GV.RM-01"
+      }
+    },
+    {
+      "id": "C-12",
+      "name": "AI system documentation and impact assessment",
+      "domain": "AI governance",
+      "type": "automated",
+      "owner": "Dr. Siddharth Menon (Head of AI/ML)",
+      "description": "Every production model has a model card, a completed AI impact/risk assessment and documented technical controls before release.",
+      "ccm_checks": ["CCM-13"],
+      "frameworks": {
+        "eu_ai_act": "Art. 9, Art. 11, Art. 13",
+        "iso42001": "AI system impact assessment, AI system documentation",
+        "imda": "AI Verify - Transparency",
+        "nist_csf": "ID.RA-01, GV.RM-01"
+      }
+    },
+    {
+      "id": "C-13",
+      "name": "AI drift, bias and accuracy monitoring",
+      "domain": "AI governance",
+      "type": "automated",
+      "owner": "Dr. Siddharth Menon (Head of AI/ML)",
+      "description": "Each production model has a drift test and a false-positive bias test at least every 90 days, across region and merchant-size segments, with a false-positive gap below 2.0 percentage points.",
+      "ccm_checks": ["CCM-14"],
+      "frameworks": {
+        "eu_ai_act": "Art. 10 data governance, Art. 15 accuracy and robustness",
+        "iso42001": "Monitoring and measurement",
+        "imda": "AI Verify - Robustness, Fairness",
+        "soc2": "CC7.2",
+        "nist_csf": "DE.CM-09"
+      }
+    },
+    {
+      "id": "C-14",
+      "name": "Agentic action guardrails and tamper-evident logging",
+      "domain": "AI governance",
+      "type": "automated",
+      "owner": "Dr. Siddharth Menon (Head of AI/ML)",
+      "description": "Autonomous actions are rate-limited, logged with model ID, score, reason code, inputs hash and actor, and a tested kill switch exists.",
+      "ccm_checks": ["CCM-15"],
+      "frameworks": {
+        "eu_ai_act": "Art. 12 record-keeping, Art. 14",
+        "imda": "Model AI Governance Framework for Agentic AI - guardrails and logging",
+        "iso42001": "Logging and monitoring",
+        "soc2": "CC7.2",
+        "nist_csf": "DE.CM-01"
+      }
+    },
+    {
+      "id": "C-15",
+      "name": "Vendor security attestation currency",
+      "domain": "Third-party risk",
+      "type": "automated",
+      "owner": "Rohan Kulkarni (CISO)",
+      "description": "Every Tier 1 Critical vendor holds a current SOC 2 Type II or ISO/IEC 27001 report that has not expired as of the review date.",
+      "ccm_checks": ["CCM-16"],
+      "frameworks": {
+        "mas_trm": "Third-party risk management",
+        "iso27001": "A.5.19, A.5.22",
+        "soc2": "CC9.2",
+        "nist_csf": "GV.SC-01",
+        "cis_v8": "15.1"
+      }
+    },
+    {
+      "id": "C-16",
+      "name": "Vendor contracts: DPA, breach-notice cascade and data intermediary terms",
+      "domain": "Third-party risk",
+      "type": "automated",
+      "owner": "Vikram Desai (General Counsel & Global DPO)",
+      "description": "Tier 1 sub-processors have a signed DPA and a breach-notification clause that lets ArkaPay meet the 3-calendar-day PDPC notification rule and 72-hour GDPR/DPDP notice. Sub-processors must notify within 24 hours.",
+      "ccm_checks": ["CCM-17"],
+      "frameworks": {
+        "pdpa": "s.24 protection, breach notification and Data Intermediary obligations",
+        "gdpr": "Art. 28 processor, Art. 33 breach notification",
+        "dpdp": "s.8(6) breach intimation",
+        "iso27001": "A.5.20",
+        "soc2": "CC9.2, CC7.4, P6.1",
+        "nist_csf": "GV.SC-01"
+      }
+    },
+    {
+      "id": "C-17",
+      "name": "Approved AI tool register and shadow AI detection",
+      "domain": "Third-party risk",
+      "type": "automated",
+      "owner": "Rohan Kulkarni (CISO)",
+      "description": "SaaS discovery and OAuth grants are checked for unapproved AI tools that touch customer or merchant data. Every AI tool in use is InfoSec-approved and has a DPA.",
+      "ccm_checks": ["CCM-18"],
+      "frameworks": {
+        "eu_ai_act": "Art. 26 deployer obligations",
+        "iso27001": "A.5.19, A.5.23",
+        "soc2": "CC9.2",
+        "nist_csf": "ID.AM-01, GV.SC-01",
+        "cis_v8": "2.1, 15.1"
+      }
+    },
+    {
+      "id": "C-18",
+      "name": "Network perimeter defence and segmentation",
+      "domain": "Network",
+      "type": "automated",
+      "owner": "Karthik Subramanian (Principal DevOps / Cloud Lead)",
+      "description": "No security group exposes admin or database ports to 0.0.0.0/0. GuardDuty and WAF are on in all 3 regions. Data stores are in private subnets.",
+      "ccm_checks": ["CCM-19"],
+      "frameworks": {
+        "mas_ch": "4.4 Network perimeter defence",
+        "mas_trm": "Network and infrastructure security",
+        "iso27001": "A.8.20, A.8.21",
+        "soc2": "CC6.6",
+        "nist_csf": "PR.IR-01",
+        "cis_v8": "12.2, 13.4"
+      }
+    },
+    {
+      "id": "C-19",
+      "name": "Security patching within risk-based SLA",
+      "domain": "Vulnerability management",
+      "type": "automated",
+      "owner": "Rohan Kulkarni (CISO)",
+      "description": "Critical vulnerabilities are remediated within 14 days. High vulnerabilities are remediated within 30 days. ECR scans on push.",
+      "ccm_checks": ["CCM-20"],
+      "frameworks": {
+        "mas_ch": "4.2 Security patches",
+        "mas_trm": "Security assessment and vulnerability management",
+        "iso27001": "A.8.8",
+        "soc2": "CC7.1",
+        "nist_csf": "PR.PS-02",
+        "cis_v8": "7.4"
+      }
+    },
+    {
+      "id": "C-20",
+      "name": "Malware protection on servers and endpoints",
+      "domain": "Endpoint security",
+      "type": "automated",
+      "owner": "Neha Verma (Head of People & Corporate IT)",
+      "description": "Servers run EDR plus GuardDuty Malware Protection. Laptops run Jamf or Intune with Defender. Monthly malware scans complete.",
+      "ccm_checks": ["CCM-21"],
+      "frameworks": {
+        "mas_ch": "4.5 Malware protection",
+        "iso27001": "A.8.7",
+        "soc2": "CC6.8",
+        "nist_csf": "DE.CM-01",
+        "cis_v8": "10.1"
+      }
+    },
+    {
+      "id": "C-21",
+      "name": "Immutable audit logging and alerting",
+      "domain": "Logging and monitoring",
+      "type": "automated",
+      "owner": "Rohan Kulkarni (CISO)",
+      "description": "Organization CloudTrail covers all 3 regions with log file validation. The log archive has object lock and long retention. Alerts exist for IAM changes, failed sign-ins, break-glass use and ledger admin actions.",
+      "ccm_checks": ["CCM-22"],
+      "frameworks": {
+        "mas_trm": "Cyber operations - logging and monitoring",
+        "iso27001": "A.8.15, A.8.16",
+        "soc2": "CC7.2, CC7.3",
+        "nist_csf": "DE.CM-01, DE.AE-02",
+        "cis_v8": "8.2, 8.10"
+      }
+    },
+    {
+      "id": "C-22",
+      "name": "Backup, immutable recovery and restore testing",
+      "domain": "Resilience",
+      "type": "automated",
+      "owner": "Karthik Subramanian (Principal DevOps / Cloud Lead)",
+      "description": "Ledger and KYC databases have PITR, cross-region copies and vault lock in all 3 regions. A restore test succeeds at least every 90 days, with evidence available for the Singapore bank review.",
+      "ccm_checks": ["CCM-23"],
+      "frameworks": {
+        "mas_trm": "Resilience and recovery testing",
+        "iso27001": "A.8.13",
+        "soc2": "A1.2, A1.3",
+        "nist_csf": "RC.RP-01",
+        "cis_v8": "11.2, 11.5"
+      }
+    },
+    {
+      "id": "C-23",
+      "name": "Annual penetration test and assurance reporting",
+      "domain": "Assurance",
+      "type": "manual",
+      "owner": "Rohan Kulkarni (CISO)",
+      "description": "An independent penetration test is completed each year for the 3 regions and shared with the Singapore bank partners under NDA. Retest closes all high findings.",
+      "ccm_checks": [],
+      "frameworks": {
+        "mas_trm": "Security assessment and audit",
+        "iso27001": "A.8.29, A.8.34",
+        "soc2": "CC4.1, CC7.1",
+        "nist_csf": "ID.RA-01",
+        "cis_v8": "18.1"
+      }
+    },
+    {
+      "id": "C-24",
+      "name": "Risk governance and quarterly register review",
+      "domain": "Governance",
+      "type": "manual",
+      "owner": "Ananya Rao (CEO), Rohan Kulkarni (CISO)",
+      "description": "The risk committee reviews this register quarterly, approves risk appetite and tracks treatment to due date. Board gets a summary each quarter.",
+      "ccm_checks": [],
+      "frameworks": {
+        "iso27001": "A.5.1, A.5.4",
+        "soc2": "CC1.2, CC3.2",
+        "nist_csf": "GV.RM-01",
+        "mas_trm": "Governance and risk management"
+      }
+    },
+    {
+      "id": "C-25",
+      "name": "PCI DSS v4.0 scope and cardholder data protection",
+      "domain": "Compliance",
+      "type": "manual",
+      "owner": "Rohan Kulkarni (CISO)",
+      "description": "ArkaCheckout cardholder metadata stays out of logs and analytics. Scope is reviewed each quarter. PAN is tokenised by the third-party vault.",
+      "ccm_checks": [],
+      "frameworks": {
+        "pci_dss": "Req 3, 4, 10",
+        "iso27001": "A.5.34, A.8.11",
+        "soc2": "C1.1",
+        "nist_csf": "PR.DS-01"
+      }
+    },
+    {
+      "id": "C-26",
+      "name": "Security awareness and phishing training for staff and contractors",
+      "domain": "People",
+      "type": "manual",
+      "owner": "Neha Verma (Head of People & Corporate IT)",
+      "description": "All 240 staff and contractors complete security and privacy training at onboarding and each year. Phishing simulation runs every quarter. AI acceptable-use training covers shadow AI.",
+      "ccm_checks": [],
+      "frameworks": {
+        "iso27001": "A.6.3",
+        "soc2": "CC1.4, CC2.2",
+        "mas_trm": "Cyber security awareness",
+        "nist_csf": "PR.AT-01",
+        "cis_v8": "14.1"
+      }
+    },
+    {
+      "id": "C-27",
+      "name": "Written secure configuration standards per system",
+      "domain": "Configuration",
+      "type": "manual",
+      "owner": "Karthik Subramanian (Principal DevOps / Cloud Lead)",
+      "description": "A written baseline exists for every system type (OS, database, Kubernetes, S3, applications). Exceptions have compensating controls and a review date.",
+      "ccm_checks": [],
+      "frameworks": {
+        "mas_ch": "4.3 Security standards",
+        "iso27001": "A.8.9",
+        "soc2": "CC7.1",
+        "nist_csf": "PR.PS-01",
+        "cis_v8": "4.1"
+      }
+    }
+  ]
+}

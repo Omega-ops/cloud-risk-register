@@ -1,0 +1,20 @@
+{
+  "collected_at": "2026-12-14T07:00:00Z",
+  "source": "TPRM register, Google Workspace OAuth app inventory, expense system export (synthetic)",
+  "vendors": [
+    {"name": "AWS", "tier": "1-critical", "service": "Cloud hosting in ap-south-1, ap-southeast-1, eu-central-1", "soc2_expiry": "2027-06-30", "iso27001_expiry": "2027-09-30", "dpa_signed": true, "breach_notify_hours": 24, "approved": true, "data_access": "processor"},
+    {"name": "Stripe Connect", "tier": "1-critical", "service": "Card acquiring and payout rails", "soc2_expiry": "2027-07-31", "iso27001_expiry": null, "dpa_signed": true, "breach_notify_hours": 24, "approved": true, "data_access": "processor"},
+    {"name": "Snowflake", "tier": "1-critical", "service": "Analytics warehouse in ap-southeast-1 and eu-central-1", "soc2_expiry": "2027-05-31", "iso27001_expiry": "2027-05-31", "dpa_signed": true, "breach_notify_hours": 24, "approved": true, "data_access": "processor"},
+    {"name": "OpenAI", "tier": "1-critical", "service": "LLM API for KYC document parsing", "soc2_expiry": "2027-02-28", "iso27001_expiry": null, "dpa_signed": true, "breach_notify_hours": 24, "approved": true, "data_access": "processor"},
+    {"name": "Anthropic", "tier": "1-critical", "service": "LLM API for risk-triage summaries", "soc2_expiry": "2027-03-31", "iso27001_expiry": null, "dpa_signed": true, "breach_notify_hours": 24, "approved": true, "data_access": "processor"},
+    {"name": "VeriDoc India", "tier": "1-critical", "service": "KYC OCR sub-processor handling raw ID documents", "soc2_expiry": "2026-10-17", "iso27001_expiry": null, "dpa_signed": true, "breach_cascade_clause": true, "breach_notify_hours": 24, "approved": true, "data_access": "sub-processor", "region": "IN"},
+    {"name": "SingCloud Auth Pte. Ltd.", "tier": "1-critical", "service": "Singapore identity verification sub-processor", "soc2_expiry": "2027-08-31", "iso27001_expiry": "2027-08-31", "dpa_signed": true, "data_intermediary_agreement": true, "breach_cascade_clause": false, "breach_notify_hours": null, "approved": true, "data_access": "sub-processor", "region": "SG"},
+    {"name": "Salesforce", "tier": "2-high", "service": "CRM", "soc2_expiry": "2027-04-30", "iso27001_expiry": "2027-04-30", "dpa_signed": true, "breach_notify_hours": 24, "approved": true, "data_access": "processor"},
+    {"name": "Zendesk", "tier": "2-high", "service": "Customer support tickets", "soc2_expiry": "2027-03-31", "iso27001_expiry": null, "dpa_signed": true, "breach_notify_hours": 48, "approved": true, "data_access": "processor"},
+    {"name": "NoteFlow AI", "tier": "2-high", "service": "AI meeting transcription (shadow IT)", "soc2_expiry": null, "iso27001_expiry": null, "dpa_signed": false, "breach_notify_hours": null, "approved": false, "discovered_via": "Google Workspace OAuth grant and expense report", "users": 11, "regions": ["IN", "SG"], "data_access": "unapproved"}
+  ],
+  "saas_discovery": {
+    "unapproved_ai_tools": ["NoteFlow AI"],
+    "last_scan_days_ago": 2
+  }
+}

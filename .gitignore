@@ -1,0 +1,9 @@
+# Tool workspace state, not part of the project
+.freebuff/
+
+# Python cache files
+__pycache__/
+*.pyc
+
+# macOS folder metadata
+.DS_Store

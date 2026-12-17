@@ -1,0 +1,49 @@
+{
+  "collected_at": "2026-12-14T06:00:00Z",
+  "source": "Okta Admin API, HR roster, GitHub org member export",
+  "note": "Synthetic extract. The real population is 240 active accounts (215 employees + 25 contractors); 16 representative accounts are listed here. Counts in summary reflect the full population.",
+  "summary": {
+    "active_accounts": 240,
+    "employees": 215,
+    "contractors": 25,
+    "users_without_mfa": 2,
+    "shared_admin_accounts": 2,
+    "total_admin_accounts": 7,
+    "dormant_accounts_over_90_days": 0,
+    "contractor_exits_last_quarter": 4,
+    "contractor_exits_revoked_over_24h": 2
+  },
+  "users": [
+    {"id": "U001", "name": "Ananya Rao", "email": "ananya.rao@arkapay.example", "type": "employee", "entity": "IN", "status": "active", "mfa_enrolled": true, "mfa_factor": "okta_verify", "last_login_days_ago": 0},
+    {"id": "U002", "name": "Rohan Kulkarni", "email": "rohan.kulkarni@arkapay.example", "type": "employee", "entity": "IN", "status": "active", "mfa_enrolled": true, "mfa_factor": "okta_verify", "last_login_days_ago": 0},
+    {"id": "U003", "name": "Priya Sharma", "email": "priya.sharma@arkapay.example", "type": "employee", "entity": "IN", "status": "active", "mfa_enrolled": true, "mfa_factor": "okta_verify", "last_login_days_ago": 1},
+    {"id": "U004", "name": "Meera Nair", "email": "meera.nair@arkapay.example", "type": "employee", "entity": "IN", "status": "active", "mfa_enrolled": true, "mfa_factor": "webauthn", "last_login_days_ago": 0},
+    {"id": "U005", "name": "Dr. Siddharth Menon", "email": "siddharth.menon@arkapay.example", "type": "employee", "entity": "IN", "status": "active", "mfa_enrolled": true, "mfa_factor": "webauthn", "last_login_days_ago": 1},
+    {"id": "U006", "name": "Karthik Subramanian", "email": "karthik.subramanian@arkapay.example", "type": "employee", "entity": "IN", "status": "active", "mfa_enrolled": true, "mfa_factor": "webauthn", "last_login_days_ago": 0},
+    {"id": "U007", "name": "Vikram Desai", "email": "vikram.desai@arkapay.example", "type": "employee", "entity": "IN", "status": "active", "mfa_enrolled": true, "mfa_factor": "okta_verify", "last_login_days_ago": 2},
+    {"id": "U008", "name": "Neha Verma", "email": "neha.verma@arkapay.example", "type": "employee", "entity": "IN", "status": "active", "mfa_enrolled": true, "mfa_factor": "okta_verify", "last_login_days_ago": 1},
+    {"id": "U009", "name": "Marcus Tan", "email": "marcus.tan@arkapay.example", "type": "employee", "entity": "SG", "status": "active", "mfa_enrolled": true, "mfa_factor": "okta_verify", "last_login_days_ago": 0},
+    {"id": "U010", "name": "Lukas Tamm", "email": "lukas.tamm@arkapay.example", "type": "employee", "entity": "EU", "status": "active", "mfa_enrolled": true, "mfa_factor": "okta_verify", "last_login_days_ago": 3},
+    {"id": "U011", "name": "Aisha Rahman", "email": "aisha.rahman@arkapay.example", "type": "employee", "entity": "SG", "status": "active", "mfa_enrolled": true, "mfa_factor": "okta_verify", "last_login_days_ago": 1},
+    {"id": "U012", "name": "Kadri Saar", "email": "kadri.saar@arkapay.example", "type": "employee", "entity": "EU", "status": "active", "mfa_enrolled": true, "mfa_factor": "webauthn", "last_login_days_ago": 2},
+    {"id": "U013", "name": "Contractor - Data Labeling", "email": "kiran.ext@contractor.arkapay.example", "type": "contractor", "entity": "IN", "status": "active", "mfa_enrolled": false, "mfa_factor": "none", "last_login_days_ago": 5},
+    {"id": "U014", "name": "Contractor - Sales Ops", "email": "dinesh.ext@contractor.arkapay.example", "type": "contractor", "entity": "IN", "status": "active", "mfa_enrolled": false, "mfa_factor": "none", "last_login_days_ago": 12},
+    {"id": "U015", "name": "Contractor - QA", "email": "wei.ext@contractor.arkapay.example", "type": "contractor", "entity": "SG", "status": "active", "mfa_enrolled": true, "mfa_factor": "okta_verify", "last_login_days_ago": 8},
+    {"id": "U016", "name": "Contractor - Support", "email": "mari.ext@contractor.arkapay.example", "type": "contractor", "entity": "EU", "status": "active", "mfa_enrolled": true, "mfa_factor": "okta_verify", "last_login_days_ago": 88}
+  ],
+  "admin_accounts": [
+    {"account": "rohan.kulkarni@arkapay.example", "type": "human_named", "role": "Okta super admin", "mfa": true},
+    {"account": "karthik.subramanian@arkapay.example", "type": "human_named", "role": "AWS OrganizationAdministratorAccess", "mfa": true},
+    {"account": "aws-breakglass@arkapay.example", "type": "human_named", "role": "AWS break-glass (vaulted)", "mfa": true},
+    {"account": "aisha.rahman@arkapay.example", "type": "human_named", "role": "Okta admin", "mfa": true},
+    {"account": "kadri.saar@arkapay.example", "type": "human_named", "role": "AWS EU admin", "mfa": true},
+    {"account": "platform-admins@arkapay.example", "type": "shared_generic", "role": "Okta group admin plus AWS AdministratorAccess", "mfa": true},
+    {"account": "okta-admin-shared@arkapay.example", "type": "shared_generic", "role": "Okta super admin", "mfa": true}
+  ],
+  "terminated_contractors": [
+    {"name": "Contractor - Backend", "end_date": "2026-11-28", "okta_revoked_hours": 6, "github_removed_hours": 5},
+    {"name": "Contractor - Design", "end_date": "2026-12-01", "okta_revoked_hours": 18, "github_removed_hours": 20},
+    {"name": "Contractor - Data Science", "end_date": "2026-12-05", "okta_revoked_hours": 216, "github_removed_hours": 240},
+    {"name": "Contractor - Sales Development", "end_date": "2026-12-08", "okta_revoked_hours": 144, "github_removed_hours": 120}
+  ]
+}

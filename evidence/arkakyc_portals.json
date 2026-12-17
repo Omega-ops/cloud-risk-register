@@ -1,0 +1,21 @@
+{
+  "collected_at": "2026-12-14T06:30:00Z",
+  "source": "ArkaKYC production portal configuration export",
+  "cutoff": "Singapore PDPA NRIC authentication restriction effective 2027-01-01",
+  "summary": {
+    "total_merchant_portals": 118,
+    "sg_merchant_portals": 52,
+    "sg_portals_with_nric_auth_enabled": 14,
+    "sample_portals_listed": 8
+  },
+  "portals": [
+    {"portal_id": "sg-merchant-014", "region": "SG", "entity": "ArkaPay SG Pte. Ltd.", "nric_lookup_enabled": true, "nric_auth_enabled": true, "status": "legacy"},
+    {"portal_id": "sg-merchant-021", "region": "SG", "entity": "ArkaPay SG Pte. Ltd.", "nric_lookup_enabled": true, "nric_auth_enabled": true, "status": "legacy"},
+    {"portal_id": "sg-merchant-033", "region": "SG", "entity": "ArkaPay SG Pte. Ltd.", "nric_lookup_enabled": true, "nric_auth_enabled": true, "status": "legacy"},
+    {"portal_id": "sg-merchant-047", "region": "SG", "entity": "ArkaPay SG Pte. Ltd.", "nric_lookup_enabled": true, "nric_auth_enabled": true, "status": "legacy"},
+    {"portal_id": "sg-merchant-052", "region": "SG", "entity": "ArkaPay SG Pte. Ltd.", "nric_lookup_enabled": true, "nric_auth_enabled": true, "status": "legacy"},
+    {"portal_id": "sg-merchant-066", "region": "SG", "entity": "ArkaPay SG Pte. Ltd.", "nric_lookup_enabled": true, "nric_auth_enabled": true, "status": "legacy"},
+    {"portal_id": "sg-merchant-071", "region": "SG", "entity": "ArkaPay SG Pte. Ltd.", "nric_lookup_enabled": false, "nric_auth_enabled": false, "status": "migrated"},
+    {"portal_id": "sg-merchant-084", "region": "SG", "entity": "ArkaPay SG Pte. Ltd.", "nric_lookup_enabled": false, "nric_auth_enabled": false, "status": "migrated"}
+  ]
+}
