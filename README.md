@@ -3,7 +3,7 @@
 ## The company behind the data
 
 The project uses a made-up company called ArkaPay Technologies.
-ArkaPay is a B2B FinTech. B2B means business-to-business. ArkaPay sells
+ArkaPay is a B2B FinTech. ArkaPay sells
 payment and risk tools to other businesses.
 
 ArkaPay runs three products:
