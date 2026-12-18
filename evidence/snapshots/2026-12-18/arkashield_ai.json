@@ -1,0 +1,94 @@
+{
+  "collected_at": "2026-12-18T14:51:48Z",
+  "source": "ArkaShield AI model registry, agentic policy engine config, ML monitoring export",
+  "models": [
+    {
+      "id": "fraud-score-v7-in",
+      "region": "IN",
+      "stage": "production",
+      "model_card": true,
+      "impact_assessment": "complete",
+      "last_drift_test_days_ago": 30,
+      "bias_test": {
+        "last_days_ago": 30,
+        "segments": [
+          "region",
+          "merchant_size"
+        ],
+        "false_positive_gap_pct": 1.2
+      }
+    },
+    {
+      "id": "fraud-score-v7-sg",
+      "region": "SG",
+      "stage": "production",
+      "model_card": true,
+      "impact_assessment": "complete",
+      "last_drift_test_days_ago": 120,
+      "bias_test": {
+        "last_days_ago": 120,
+        "segments": [
+          "region"
+        ],
+        "false_positive_gap_pct": 3.8
+      }
+    },
+    {
+      "id": "merchant-risk-llm-v3",
+      "region": "EU",
+      "stage": "production",
+      "model_card": false,
+      "impact_assessment": "missing",
+      "last_drift_test_days_ago": 45,
+      "bias_test": {
+        "last_days_ago": 45,
+        "segments": [
+          "region"
+        ],
+        "false_positive_gap_pct": 1.8
+      }
+    }
+  ],
+  "agentic_actions": {
+    "auto_freeze": {
+      "enabled": true,
+      "override_sla_minutes": null,
+      "override_api": true,
+      "override_channel": "ops-console",
+      "measured_median_override_minutes": 55,
+      "kill_switch_tested_days_ago": 20
+    },
+    "action_logging": {
+      "enabled": true,
+      "reason_codes": true,
+      "audit_fields": [
+        "model_id",
+        "score",
+        "reason_code",
+        "inputs_hash",
+        "actor",
+        "timestamp"
+      ],
+      "retention_days": 365
+    },
+    "guardrails": {
+      "max_actions_per_hour": 50,
+      "merchant_notification_template": true,
+      "human_review_queue": true,
+      "policy_tested_days_ago": 20
+    }
+  },
+  "ai_verify_toolkit": {
+    "status": "not_started",
+    "last_run_days_ago": null
+  },
+  "sar_str_summary_drafting": {
+    "enabled": true,
+    "requires_investigator_approval": true
+  },
+  "collection": {
+    "collector": "bundled_sample",
+    "mode": "sample",
+    "collected_at": "2026-12-18T14:51:48Z"
+  }
+}

@@ -1,0 +1,107 @@
+{
+  "snapshot": "evidence/snapshots/2026-12-18",
+  "collected_at": "2026-12-18T14:51:48Z",
+  "collector_tool": "collect.py",
+  "files": [
+    {
+      "name": "okta_identity",
+      "file": "okta_identity.json",
+      "mode": "sample",
+      "collector": "bundled_sample",
+      "source": "Okta Admin API, HR roster, GitHub org member export",
+      "collected_at": "2026-12-18T14:51:48Z",
+      "sha256": "3dbc33ef88d17ab0ca215f2a36ec86cfc446875b133291c9ebcc3310c3820e12",
+      "checks": []
+    },
+    {
+      "name": "github_org",
+      "file": "github_org.json",
+      "mode": "sample",
+      "collector": "bundled_sample",
+      "source": "GitHub Enterprise Cloud organization API and audit log stream",
+      "collected_at": "2026-12-18T14:51:48Z",
+      "sha256": "71b1f17e976be84ee7ce2da88f59a506cccc57f437cefe7ebb108c4b87df289f",
+      "checks": []
+    },
+    {
+      "name": "aws_storage",
+      "file": "aws_storage.json",
+      "mode": "sample",
+      "collector": "bundled_sample",
+      "source": "AWS Config advanced query and S3 / RDS / KMS inventory across ap-south-1, ap-southeast-1, eu-central-1",
+      "collected_at": "2026-12-18T14:51:48Z",
+      "sha256": "ea09b0051d92b585475ab32f7777b302a1284b4317a740a831b80dd21a9441d1",
+      "checks": []
+    },
+    {
+      "name": "arkakyc_privacy",
+      "file": "arkakyc_privacy.json",
+      "mode": "sample",
+      "collector": "bundled_sample",
+      "source": "ArkaKYC consent ledger, DSR erasure pipeline and regional encryption config",
+      "collected_at": "2026-12-18T14:51:48Z",
+      "sha256": "8ee7d5b45b43af98887c366e1e82b80abe7dc56f73f4d08b17416819fbcf4082",
+      "checks": []
+    },
+    {
+      "name": "arkakyc_portals",
+      "file": "arkakyc_portals.json",
+      "mode": "sample",
+      "collector": "bundled_sample",
+      "source": "ArkaKYC production portal configuration export",
+      "collected_at": "2026-12-18T14:51:48Z",
+      "sha256": "228226085399178d1af51ed0db09b64e31b8aadb2a0d784a2abdcdfd8c76ddbc",
+      "checks": []
+    },
+    {
+      "name": "arkashield_ai",
+      "file": "arkashield_ai.json",
+      "mode": "sample",
+      "collector": "bundled_sample",
+      "source": "ArkaShield AI model registry, agentic policy engine config, ML monitoring export",
+      "collected_at": "2026-12-18T14:51:48Z",
+      "sha256": "6e5da6187401fa3196287f99ee29f719185bdbf7a2fdf908f8a56bc743b59608",
+      "checks": []
+    },
+    {
+      "name": "vendors",
+      "file": "vendors.json",
+      "mode": "sample",
+      "collector": "bundled_sample",
+      "source": "TPRM register, Google Workspace OAuth app inventory, expense system export (synthetic)",
+      "collected_at": "2026-12-18T14:51:48Z",
+      "sha256": "b9813dd023472fb31223fee8d4cdd68667f303d170a1d052b9d431d20753844e",
+      "checks": []
+    },
+    {
+      "name": "aws_network",
+      "file": "aws_network.json",
+      "mode": "sample",
+      "collector": "bundled_sample",
+      "source": "AWS Config, VPC security group export, GuardDuty and WAF configuration (3 regions)",
+      "collected_at": "2026-12-18T14:51:48Z",
+      "sha256": "b68672aca89be58a136464d6a92c9234895d74d3a4600aa3967dc435e8513162",
+      "checks": []
+    },
+    {
+      "name": "patching_malware",
+      "file": "patching_malware.json",
+      "mode": "sample",
+      "collector": "bundled_sample",
+      "source": "AWS Inspector, ECR image scan, Jamf, Intune, GuardDuty Malware Protection, EDR console",
+      "collected_at": "2026-12-18T14:51:48Z",
+      "sha256": "dfc00f610575a72a636116ccf05e89e3861a21bfc14f4d32b45775d42c815e1a",
+      "checks": []
+    },
+    {
+      "name": "logging_backup",
+      "file": "logging_backup.json",
+      "mode": "sample",
+      "collector": "bundled_sample",
+      "source": "CloudTrail organization export, S3 log archive config, AWS Backup, restore test log",
+      "collected_at": "2026-12-18T14:51:48Z",
+      "sha256": "bed03a97872655e527c78f108cfbb598b0bf1a479b03e28becaf0fa6b71f4bf8",
+      "checks": []
+    }
+  ]
+}

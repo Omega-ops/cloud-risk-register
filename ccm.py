@@ -11,10 +11,12 @@ What it does:
 4. Re-rates residual risk when a mapped control fails (likelihood +1; impact +1 if 2+ controls fail).
 5. Writes: console summary, reports/ccm_report.md, CSV exports and an Excel workbook (.xlsx).
 """
+import argparse
 import csv
 import html
 import json
 import re
+import sys
 import zipfile
 from datetime import date
 from pathlib import Path
@@ -54,9 +56,12 @@ def load_json(path):
         return json.load(fh)
 
 
-def load_evidence():
+def load_evidence(evidence_dir=None):
+    evidence_dir = Path(evidence_dir) if evidence_dir else EVIDENCE
     ev = {}
-    for path in sorted(EVIDENCE.glob("*.json")):
+    for path in sorted(evidence_dir.glob("*.json")):
+        if path.name == "manifest.json":
+            continue
         ev[path.stem] = load_json(path)
     return ev
 
@@ -621,7 +626,8 @@ def write_markdown(path, ctx):
     add("- System: %s" % reg["system"])
     add("- Method: %s" % reg["method"])
     add("- Control catalog: %s" % ctx["catalog"]["catalog"])
-    add("- Evidence: synthetic exports in `evidence/`, as of 14-15 Dec 2026")
+    add("- Evidence: %d files from `%s` (collection mode: %s)" % (
+        len(ctx["evidence"]), ctx["evidence_label"], ctx["evidence_mode"]))
     add("")
     add("## Scope, boundaries, and assets")
     add("")
@@ -716,16 +722,19 @@ def write_markdown(path, ctx):
     add("## 6. Evidence inventory")
     add("")
     ev = ctx["evidence"]
-    add("| Evidence file | Source | Collected at | Checks using it |")
-    add("|---|---|---|---|")
+    add("| Evidence file | Source | Collected at | Method | Checks using it |")
+    add("|---|---|---|---|---|")
     for name in sorted(ev):
         users = [c["id"] for c in checks if c["evidence"] == name + ".json"]
-        add("| `evidence/%s.json` | %s | %s | %s |" % (
-            name, md_escape(ev[name].get("source", "")), ev[name].get("collected_at", "?"), ", ".join(users) or "-"))
+        coll = ev[name].get("collection", {})
+        add("| `%s/%s.json` | %s | %s | %s | %s |" % (
+            ctx["evidence_label"], name, md_escape(ev[name].get("source", "")),
+            ev[name].get("collected_at", "?"), md_escape(coll.get("collector", "direct file")),
+            ", ".join(users) or "-"))
     add("")
     add("## 7. Limits of this report")
     add("")
-    add("- Evidence files are synthetic extracts. They show the method, not a live cloud account.")
+    add("- Evidence files are synthetic extracts unless the manifest says they were collected live. They show the method, not a full live cloud account.")
     add("- A PASS means the sampled evidence meets the rule on the review date. It is not an audit opinion.")
     add("- Manual controls (pen test, risk review, PCI scope, awareness, written standards) have no CCM check and need human evidence.")
     add("- The re-rating rule is a simple deterministic model. It is not a FAIR loss model.")
@@ -926,11 +935,14 @@ def build_workbook(path, ctx):
     for f in fw:
         fw_rows.append([f["label"], len(f["controls"]), "; ".join(f["controls"])])
 
-    ev_rows = [["Evidence File", "Source", "Collected At", "Checks Using It"]]
+    ev_rows = [["Evidence File", "Source", "Collected At", "Method", "Checks Using It"]]
     for name in sorted(ctx["evidence"]):
         users = [c["id"] for c in checks if c["evidence"] == name + ".json"]
-        ev_rows.append(["evidence/%s.json" % name, ctx["evidence"][name].get("source", ""),
-                        ctx["evidence"][name].get("collected_at", ""), ", ".join(users) or "-"])
+        coll = ctx["evidence"][name].get("collection", {})
+        ev_rows.append(["%s/%s.json" % (ctx["evidence_label"], name),
+                        ctx["evidence"][name].get("source", ""),
+                        ctx["evidence"][name].get("collected_at", ""),
+                        coll.get("collector", "direct file"), ", ".join(users) or "-"])
 
     scope_rows = [["Trust Zone", "Components", "Trust Level"]]
     for b in reg.get("boundaries", []):
@@ -966,18 +978,37 @@ def build_workbook(path, ctx):
 REGISTER_DATE = AS_OF.isoformat()
 
 
-def main():
+def main(argv=None):
+    parser = argparse.ArgumentParser(description="Run ArkaPay CCM checks and write the reports.")
+    parser.add_argument("--evidence", metavar="DIR", default=str(EVIDENCE),
+                        help="Folder with evidence JSON files (default: evidence/)")
+    args = parser.parse_args(argv)
+    evidence_dir = Path(args.evidence)
+    if not evidence_dir.is_absolute():
+        evidence_dir = ROOT / evidence_dir
+    if not evidence_dir.is_dir():
+        print("Evidence folder not found: %s" % evidence_dir, file=sys.stderr)
+        return 1
     register = load_json(DATA / "risk_register.json")
     catalog = load_json(DATA / "controls.json")
-    ev = load_evidence()
+    ev = load_evidence(evidence_dir)
+    if not ev:
+        print("No evidence JSON files found in: %s" % evidence_dir, file=sys.stderr)
+        return 1
 
     checks = run_checks(ev, AS_OF)
     controls = evaluate_controls(catalog, checks)
     risks = evaluate_risks(register, controls)
     fw = framework_coverage(catalog)
+    modes = sorted({e.get("collection", {}).get("mode", "direct") for e in ev.values()})
+    try:
+        evidence_label = str(evidence_dir.resolve().relative_to(ROOT))
+    except ValueError:
+        evidence_label = str(evidence_dir)
     ctx = {"register": register, "catalog": catalog, "evidence": ev,
            "checks": checks, "controls": controls, "risks": risks, "frameworks": fw,
-           "as_of": REGISTER_DATE}
+           "as_of": REGISTER_DATE, "evidence_label": evidence_label,
+           "evidence_mode": ", ".join(modes)}
 
     REPORTS.mkdir(parents=True, exist_ok=True)
     write_markdown(REPORTS / "ccm_report.md", ctx)
@@ -1002,10 +1033,12 @@ def main():
         len(risks),
         ", ".join("%s=%d" % (b, band_counts.get(b, 0)) for b in ("Critical", "High", "Medium", "Low")),
         sum(1 for r in risks if r["changed"])))
+    print("Evidence:   %s (%s)" % (evidence_label, ", ".join(modes)))
     print("Reports:    %s" % (REPORTS / "ccm_report.md"))
     print("Workbook:   %s" % (REPORTS / "arkapay_grc_workbook.xlsx"))
     print("CSVs:       %s" % (REPORTS / "csv"))
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())

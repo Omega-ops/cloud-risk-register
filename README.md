@@ -80,6 +80,8 @@ docs/arkapay_company_profile.txt   The company, products, regions, zones, assets
 data/risk_register.json           18 risks, 4 trust zones, 14 assets, and risk appetite
 data/controls.json                 27 controls with framework mappings
 evidence/*.json                    10 made-up evidence files (each one names its source)
+evidence/snapshots/                Dated collection snapshots and their manifests (built by collect.py)
+collect.py                         Evidence collector: gathers evidence and saves a dated snapshot
 ccm.py                             23 checks, control status, risk re-scoring, and report writers
 reports/                           Output files. Run ccm.py to rebuild them.
 README.md                          This file
@@ -103,6 +105,69 @@ prints 8 PASS and 15 FAIL checks.
 
 You can run it as often as you like. Each run replaces the files in
 `reports/`. Your data files do not change.
+
+## Collect fresh evidence (the evidence collector)
+
+The checks read evidence files. `collect.py` is the tool that gathers them.
+It adds where each file came from, the mode, and the time to each file. Then
+it writes a dated snapshot folder with a `manifest.json`. The manifest lists
+a SHA-256 hash for each file. A hash is a short fingerprint. If one byte of
+the file changes, the hash changes.
+
+Run the collector on the bundled sample data:
+
+```bash
+python3 collect.py
+```
+
+This writes 10 evidence files and `manifest.json` into
+`evidence/snapshots/<date>/`. Now run the checks on that snapshot:
+
+```bash
+python3 ccm.py --evidence evidence/snapshots/<date>
+```
+
+The report is the same as a normal run. The Evidence section now shows the
+method that collected each file.
+
+The collector has three modes:
+
+| Mode | Where the data comes from | When to use it |
+|---|---|---|
+| `sample` | The bundled synthetic files in `evidence/` | Practice, demos, no accounts |
+| `export` | Provider export JSON files in a folder you name with `--exports-dir` | You exported data from Okta, AWS, or an HR system |
+| `live` | The GitHub REST API, for `github_org` only | You want real repo settings from a GitHub org |
+
+To collect GitHub repo settings live:
+
+```bash
+GITHUB_TOKEN=... python3 collect.py --github-org your-org
+```
+
+The token needs read access to the org and its repo settings. If
+`GITHUB_TOKEN` is not set, the collector also tries the token from the `gh`
+command line tool. With no token it can read public repos only. The other
+eight files stay in sample or export mode.
+
+To use real export files, put them in a folder with the same file names and
+field names as `evidence/`. Then run:
+
+```bash
+python3 collect.py --exports-dir exports
+```
+
+A missing export file falls back to the sample file. Use `--out <dir>` to
+write the snapshot to a folder you choose.
+
+Limits of the collector:
+
+- Live GitHub reads only what the token can see. If the API refuses a call,
+the setting counts as not enabled, and the collector prints a warning and
+stores it in the manifest.
+- AWS, Okta, and the other providers have no live API adapter here. Use
+export mode for them.
+- A hash proves the snapshot file did not change after collection. It does
+not prove the source system was correct.
 
 ## What the checks test
 
@@ -285,10 +350,11 @@ audit opinion. Being honest about limits makes your work stronger, not weaker.
 
 ## Write your own evidence
 
-You can use the same checks on a real or practice environment. Replace one
-evidence file with a real export, but keep the same field names. Better still,
-write a small script that pulls data from GitHub or AWS and writes the same
-JSON shape. The checks do not need to change.
+You can use the same checks on a real or practice environment. Put real export
+files in a folder and run `collect.py --exports-dir <folder>`, keeping the same
+field names. Or replace one file in `evidence/` and run `ccm.py`. The checks do
+not need to change. GitHub repo settings can be collected live with
+`collect.py --github-org <org>`.
 
 Start with `okta_identity.json`, `github_org.json`, and `aws_storage.json`.
 These match the controls that managers ask about most.
@@ -314,8 +380,9 @@ These match the controls that managers ask about most.
 
 ## Limits
 
-- The evidence is made up. It shows how the method works, not the state of a
-  real cloud account.
+- The bundled evidence is made up. It shows how the method works, not the state
+  of a real cloud account. A snapshot collected live from GitHub shows only
+  what the API token could read.
 - A PASS means the sampled evidence met the rule on that date. It is not an
   audit opinion.
 - The re-scoring rule is simple and always gives the same result. It is not

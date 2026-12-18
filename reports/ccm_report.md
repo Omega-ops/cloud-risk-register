@@ -4,7 +4,7 @@
 - System: ArkaPay Technologies - ArkaCheckout, ArkaShield AI, ArkaKYC (India, Singapore, EU)
 - Method: Likelihood (1-5) x Impact (1-5). Bands: 1-4 Low, 5-9 Medium, 10-15 High, 16-25 Critical. Inherent score assumes no controls. Residual score assumes the mapped controls operate as designed. The Python CCM step re-rates each residual score when a mapped control fails a live check.
 - Control catalog: ArkaPay Control Catalog v2 (2026-12-17)
-- Evidence: synthetic exports in `evidence/`, as of 14-15 Dec 2026
+- Evidence: 10 files from `evidence/snapshots/2026-12-18` (collection mode: sample)
 
 ## Scope, boundaries, and assets
 
@@ -204,22 +204,22 @@ Mapping note: these are portfolio mappings. Verify exact clause text against the
 
 ## 6. Evidence inventory
 
-| Evidence file | Source | Collected at | Checks using it |
-|---|---|---|---|
-| `evidence/arkakyc_portals.json` | ArkaKYC production portal configuration export | 2026-12-14T06:30:00Z | CCM-11 |
-| `evidence/arkakyc_privacy.json` | ArkaKYC consent ledger, DSR erasure pipeline and regional encryption config | 2026-12-14T06:40:00Z | CCM-10 |
-| `evidence/arkashield_ai.json` | ArkaShield AI model registry, agentic policy engine config, ML monitoring export | 2026-12-14T06:50:00Z | CCM-12, CCM-13, CCM-14, CCM-15 |
-| `evidence/aws_network.json` | AWS Config, VPC security group export, GuardDuty and WAF configuration (3 regions) | 2026-12-14T07:10:00Z | CCM-19 |
-| `evidence/aws_storage.json` | AWS Config advanced query and S3 / RDS / KMS inventory across ap-south-1, ap-southeast-1, eu-central-1 | 2026-12-14T06:20:00Z | CCM-07, CCM-08, CCM-09 |
-| `evidence/github_org.json` | GitHub Enterprise Cloud organization API and audit log stream | 2026-12-14T06:10:00Z | CCM-05, CCM-06 |
-| `evidence/logging_backup.json` | CloudTrail organization export, S3 log archive config, AWS Backup, restore test log | 2026-12-14T07:30:00Z | CCM-22, CCM-23 |
-| `evidence/okta_identity.json` | Okta Admin API, HR roster, GitHub org member export | 2026-12-14T06:00:00Z | CCM-01, CCM-02, CCM-03, CCM-04 |
-| `evidence/patching_malware.json` | AWS Inspector, ECR image scan, Jamf, Intune, GuardDuty Malware Protection, EDR console | 2026-12-14T07:20:00Z | CCM-20, CCM-21 |
-| `evidence/vendors.json` | TPRM register, Google Workspace OAuth app inventory, expense system export (synthetic) | 2026-12-14T07:00:00Z | CCM-16, CCM-17, CCM-18 |
+| Evidence file | Source | Collected at | Method | Checks using it |
+|---|---|---|---|---|
+| `evidence/snapshots/2026-12-18/arkakyc_portals.json` | ArkaKYC production portal configuration export | 2026-12-18T14:51:48Z | bundled_sample | CCM-11 |
+| `evidence/snapshots/2026-12-18/arkakyc_privacy.json` | ArkaKYC consent ledger, DSR erasure pipeline and regional encryption config | 2026-12-18T14:51:48Z | bundled_sample | CCM-10 |
+| `evidence/snapshots/2026-12-18/arkashield_ai.json` | ArkaShield AI model registry, agentic policy engine config, ML monitoring export | 2026-12-18T14:51:48Z | bundled_sample | CCM-12, CCM-13, CCM-14, CCM-15 |
+| `evidence/snapshots/2026-12-18/aws_network.json` | AWS Config, VPC security group export, GuardDuty and WAF configuration (3 regions) | 2026-12-18T14:51:48Z | bundled_sample | CCM-19 |
+| `evidence/snapshots/2026-12-18/aws_storage.json` | AWS Config advanced query and S3 / RDS / KMS inventory across ap-south-1, ap-southeast-1, eu-central-1 | 2026-12-18T14:51:48Z | bundled_sample | CCM-07, CCM-08, CCM-09 |
+| `evidence/snapshots/2026-12-18/github_org.json` | GitHub Enterprise Cloud organization API and audit log stream | 2026-12-18T14:51:48Z | bundled_sample | CCM-05, CCM-06 |
+| `evidence/snapshots/2026-12-18/logging_backup.json` | CloudTrail organization export, S3 log archive config, AWS Backup, restore test log | 2026-12-18T14:51:48Z | bundled_sample | CCM-22, CCM-23 |
+| `evidence/snapshots/2026-12-18/okta_identity.json` | Okta Admin API, HR roster, GitHub org member export | 2026-12-18T14:51:48Z | bundled_sample | CCM-01, CCM-02, CCM-03, CCM-04 |
+| `evidence/snapshots/2026-12-18/patching_malware.json` | AWS Inspector, ECR image scan, Jamf, Intune, GuardDuty Malware Protection, EDR console | 2026-12-18T14:51:48Z | bundled_sample | CCM-20, CCM-21 |
+| `evidence/snapshots/2026-12-18/vendors.json` | TPRM register, Google Workspace OAuth app inventory, expense system export (synthetic) | 2026-12-18T14:51:48Z | bundled_sample | CCM-16, CCM-17, CCM-18 |
 
 ## 7. Limits of this report
 
-- Evidence files are synthetic extracts. They show the method, not a live cloud account.
+- Evidence files are synthetic extracts unless the manifest says they were collected live. They show the method, not a full live cloud account.
 - A PASS means the sampled evidence meets the rule on the review date. It is not an audit opinion.
 - Manual controls (pen test, risk review, PCI scope, awareness, written standards) have no CCM check and need human evidence.
 - The re-rating rule is a simple deterministic model. It is not a FAIR loss model.

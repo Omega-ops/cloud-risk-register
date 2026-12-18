@@ -1,0 +1,45 @@
+{
+  "collected_at": "2026-12-18T14:51:48Z",
+  "source": "ArkaKYC consent ledger, DSR erasure pipeline and regional encryption config",
+  "consent": {
+    "capture_per_purpose": true,
+    "versioned_notice": true,
+    "interoperable_export": false,
+    "withdrawal_stops_processing_hours": 48,
+    "india_bank_review": "Three Indian banks paused ArkaKYC renewals until the consent log can be exported in an interoperable format."
+  },
+  "encryption_at_rest": [
+    {
+      "region": "ap-south-1",
+      "algorithm": "AES-256",
+      "kms_cmk": true
+    },
+    {
+      "region": "ap-southeast-1",
+      "algorithm": "AES-256",
+      "kms_cmk": true
+    },
+    {
+      "region": "eu-central-1",
+      "algorithm": "AES-256",
+      "kms_cmk": true
+    }
+  ],
+  "erasure_workflow": {
+    "automated": false,
+    "manual_tickets_last_quarter": 37,
+    "median_completion_days": 12,
+    "covers_backups": false
+  },
+  "breach_notification": {
+    "runbook_exists": true,
+    "pdpc_notification_hours": 72,
+    "gdpr_notification_hours": 72,
+    "dpdp_team_notification_hours": 48
+  },
+  "collection": {
+    "collector": "bundled_sample",
+    "mode": "sample",
+    "collected_at": "2026-12-18T14:51:48Z"
+  }
+}
