@@ -1,4 +1,4 @@
-# ArkaPay GRC: Cloud Risk Register and Control Compliance Mapper
+# ArkaPay Cloud Risk Register and Control Compliance Mapper
 
 This is a project I built to learn GRC. It takes an imaginary company, ArkaPay
 Technologies, and runs a full risk and control cycle on it: a risk register, a
