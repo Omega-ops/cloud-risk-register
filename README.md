@@ -8,9 +8,7 @@ purpose. It shows the method, not a real cloud account.
 I am interested in cybersecurity GRC, and specifically in how risks and controls
 connect. I wanted to see it end to end, on a company I could make up myself,
 instead of reading about it. So I built ArkaPay, gave it three products in three
-regions, and wrote the checks myself. I am also considering branching out more
-into law later, namely mergers and acquisitions, and this project is where the
-technology side and the legal side meet for me.
+regions, and wrote the checks myself.
 
 ## The company behind the data
 
@@ -22,7 +20,7 @@ It runs three products:
 - **ArkaKYC** checks the identity of merchants and users.
 
 ArkaPay has staff in Bengaluru, Singapore, and Estonia. Its data sits in three
-AWS regions. A region is a group of data centres in one area of the world.
+AWS regions: Mumbai, Singapore, and Frankfurt.
 
 | Short name | AWS region | Home data |
 |---|---|---|
@@ -255,12 +253,8 @@ Limits of the collector:
 
 A few words used above:
 
-- **MFA** means multi-factor authentication. A user signs in with a password
-  and a second proof, like a code on a phone.
 - **NRIC** is the national ID number in Singapore.
 - **Shadow AI** is an AI tool that staff use without approval.
-- **Point-in-time recovery** lets you restore a database to a chosen moment.
-- **Object lock** stops anyone from deleting an object in a storage bucket.
 
 ## What the latest run showed
 
