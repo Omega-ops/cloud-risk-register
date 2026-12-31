@@ -164,6 +164,59 @@ and groups without tags get safe defaults. If the AWS CLI is missing or a call
 fails, those two files fall back to sample or export mode. The other eight
 files stay in sample or export mode.
 
+### Minimum IAM permissions for `--aws`
+
+The adapter only reads. It never writes. Grant these read-only actions to the
+IAM user or role whose credentials the AWS CLI uses (for example via
+`aws configure` or `AWS_PROFILE`):
+
+```json
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "StorageRead",
+      "Effect": "Allow",
+      "Action": [
+        "s3:ListAllMyBuckets",
+        "s3:GetBucketLocation",
+        "s3:GetEncryptionConfiguration",
+        "s3:GetPublicAccessBlock",
+        "s3:GetObjectLockConfiguration",
+        "s3:GetBucketTagging",
+        "rds:DescribeDBInstances",
+        "kms:ListKeys",
+        "kms:ListAliases",
+        "kms:GetKeyRotationStatus",
+        "kms:DescribeKey"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "NetworkRead",
+      "Effect": "Allow",
+      "Action": [
+        "ec2:DescribeSecurityGroups",
+        "ec2:DescribeFlowLogs",
+        "guardduty:ListDetectors",
+        "wafv2:ListWebACLs"
+      ],
+      "Resource": "*"
+    }
+  ]
+}
+```
+
+Notes:
+
+- `s3:ListAllMyBuckets` is account-wide. The other S3 actions are per bucket.
+- RDS, KMS, EC2, GuardDuty and WAF actions are region-scoped. Run the adapter
+  in each region you want, or grant them for `*`.
+- `kms:ListKeys` and `kms:ListAliases` are needed to enumerate keys; the rest
+  describe each key.
+- If a permission is missing, that part of the collection prints a warning and
+  the whole file falls back to sample or export mode.
+
 To use real export files, put them in a folder with the same file names and
 field names as `evidence/`. Then run:
 
