@@ -1,20 +1,28 @@
 # ArkaPay GRC: Cloud Risk Register and Control Compliance Mapper
 
+This is a project I built to learn GRC. It takes an imaginary company, ArkaPay
+Technologies, and runs a full risk and control cycle on it: a risk register, a
+control list, automated checks, and re-scored risks. The evidence is made up on
+purpose. It shows the method, not a real cloud account.
+
+I am interested in cybersecurity GRC, and specifically in how risks and controls
+connect. I wanted to see it end to end, on a company I could make up myself,
+instead of reading about it. So I built ArkaPay, gave it three products in three
+regions, and wrote the checks myself. I am also considering branching out more
+into law later, namely mergers and acquisitions, and this project is where the
+technology side and the legal side meet for me.
+
 ## The company behind the data
 
-The project uses a made-up company called ArkaPay Technologies.
-ArkaPay is a B2B FinTech. ArkaPay sells
-payment and risk tools to other businesses.
-
-ArkaPay runs three products:
+ArkaPay is a B2B FinTech. It sells payment and risk tools to other businesses.
+It runs three products:
 
 - **ArkaCheckout** takes payments and sends payouts.
 - **ArkaShield AI** checks each payment for fraud. It can freeze a payout.
 - **ArkaKYC** checks the identity of merchants and users.
 
-ArkaPay has staff in Bengaluru, Singapore, and Estonia.
-Its data sits in three AWS regions. A region is a group of data centres in
-one area of the world.
+ArkaPay has staff in Bengaluru, Singapore, and Estonia. Its data sits in three
+AWS regions. A region is a group of data centres in one area of the world.
 
 | Short name | AWS region | Home data |
 |---|---|---|
@@ -29,23 +37,25 @@ the assets, and the current pressures in `docs/arkapay_company_profile.txt`.
 
 The project has five parts. Each part feeds the next one.
 
-**1. The risk register.** A risk is something bad that could happen.
-The register lists 18 risks across the three products and three regions.
-Each risk names a threat (who or what causes harm) and a weakness that lets
-the harm happen. Each risk gets two scores. The score multiplies likelihood
-(how likely the event is, on a 1 to 5 scale) by impact (how bad it is, on a
-1 to 5 scale). The score gives a band: Low, Medium, High, or Critical.
-We score every risk twice:
-- **Inherent risk** is the score before any control exists.
-- **Planned residual risk** is the score we expect when controls work.
+**1. The risk register.** A risk is something bad that could happen. The
+register lists 18 risks across the three products and three regions. Each risk
+names a threat (who or what causes harm) and a weakness that lets the harm
+happen. Each risk gets two scores. The score multiplies likelihood (how likely
+the event is, on a 1 to 5 scale) by impact (how bad it is, on a 1 to 5 scale).
+The score gives a band: Low, Medium, High, or Critical. I score every risk
+twice:
 
-Each risk also has mapped controls, an owner, a treatment plan, and a due
-date. The register includes the four seed risks from the company profile
+- **Inherent risk** is the score before any control exists.
+- **Planned residual risk** is the score I expect when controls work.
+
+Each risk also has mapped controls, an owner, a treatment plan, and a due date.
+The register includes the four seed risks from the company profile
 (RISK-001 to RISK-004).
 
-**2. The control list.** A control is a safeguard that lowers a risk.
-The list has 27 controls. Each control maps to free frameworks.
-A framework is a published set of good practices. The controls map to:
+**2. The control list.** A control is a safeguard that lowers a risk. The list
+has 27 controls. Each control maps to free frameworks. A framework is a
+published set of good practices. The controls map to:
+
 - MAS Cyber Hygiene Notice (FSM-N06, formerly Notice 655), areas 4.1 to 4.6
 - MAS Technology Risk Management Guidelines
 - ISO/IEC 27001:2022 Annex A and the SOC 2 Trust Services Criteria
@@ -54,24 +64,25 @@ A framework is a published set of good practices. The controls map to:
 - NIST CSF 2.0, CIS Controls v8, and PCI DSS v4.0
 
 **3. The CCM checks.** CCM means continuous controls monitoring. These are
-checks that a computer runs again and again, not once a year. The 23 checks
-in `ccm.py` read 10 evidence files in `evidence/`. Evidence is proof.
-Here, each evidence file is a JSON file. JSON is a plain text format that
-stores data in labeled fields. A JSON file looks like an export from Okta,
-GitHub, AWS, or the vendor list. Each check sets its control to PASS or FAIL.
+checks that a computer runs again and again, not once a year. The 23 checks in
+`ccm.py` read 10 evidence files in `evidence/`. Evidence is proof. Here, each
+evidence file is a JSON file. JSON is a plain text format that stores data in
+labeled fields. A JSON file looks like an export from Okta, GitHub, AWS, or
+the vendor list. Each check sets its control to PASS or FAIL.
 
 **4. Re-scoring the risks.** A risk score is only true if the controls work.
 So the tool scores each risk again. When a mapped control fails a check, the
 risk goes up:
+
 - Residual likelihood goes up by 1.
 - If 2 or more mapped controls fail, residual impact also goes up by 1.
   Impact never goes above the inherent impact.
 
 The report then shows where the planned score was too low.
 
-**5. The reports.** The script writes a Markdown report, three CSV files,
-and an Excel workbook. Markdown is a plain text format that reads well on
-GitHub. CSV is a simple table file that any spreadsheet can open.
+**5. The reports.** The script writes a Markdown report, three CSV files, and
+an Excel workbook. Markdown is a plain text format that reads well on GitHub.
+CSV is a simple table file that any spreadsheet can open.
 
 ## What is in each file
 
@@ -95,24 +106,22 @@ Open a terminal in the project folder. Type:
 python3 ccm.py
 ```
 
-You need Python 3.8 or newer.
+You need Python 3.8 or newer. The script reads the data and evidence files. It
+runs the 23 checks. It writes new files into `reports/`. It also prints a short
+table on the screen. The table shows one line for each check: PASS or FAIL, the
+check ID, the area, and a short result. At the end it prints the totals. On
+the current data it prints 8 PASS and 15 FAIL checks.
 
-The script reads the data and evidence files. It runs the 23 checks. It
-writes new files into `reports/`. It also prints a short table on the screen.
-The table shows one line for each check: PASS or FAIL, the check ID, the area,
-and a short result. At the end it prints the totals. On the current data it
-prints 8 PASS and 15 FAIL checks.
-
-You can run it as often as you like. Each run replaces the files in
-`reports/`. Your data files do not change.
+You can run it as often as you like. Each run replaces the files in `reports/`.
+Your data files do not change.
 
 ## Collect fresh evidence (the evidence collector)
 
-The checks read evidence files. `collect.py` is the tool that gathers them.
-It adds where each file came from, the mode, and the time to each file. Then
-it writes a dated snapshot folder with a `manifest.json`. The manifest lists
-a SHA-256 hash for each file. A hash is a short fingerprint. If one byte of
-the file changes, the hash changes.
+The checks read evidence files. `collect.py` is the tool that gathers them. It
+adds where each file came from, the mode, and the time to each file. Then it
+writes a dated snapshot folder with a `manifest.json`. The manifest lists a
+SHA-256 hash for each file. A hash is a short fingerprint. If one byte of the
+file changes, the hash changes.
 
 Run the collector on the bundled sample data:
 
@@ -126,9 +135,6 @@ This writes 10 evidence files and `manifest.json` into
 ```bash
 python3 ccm.py --evidence evidence/snapshots/<date>
 ```
-
-The report is the same as a normal run. The Evidence section now shows the
-method that collected each file.
 
 The collector has three modes:
 
@@ -144,9 +150,10 @@ To collect GitHub repo settings live:
 GITHUB_TOKEN=... python3 collect.py --github-org your-org
 ```
 
-The token needs read access to the org and its repo settings. If
-`GITHUB_TOKEN` is not set, the collector also tries the token from the `gh`
-command line tool. With no token it can read public repos only.
+The token needs read access to the org and its repo settings. If `GITHUB_TOKEN`
+is not set, the collector also tries the token from the `gh` command line tool.
+With no token it can read public repos only. The other eight files stay in
+sample or export mode.
 
 To collect AWS storage and network settings live (needs the AWS CLI and valid
 credentials, for example via `aws configure` or `AWS_PROFILE`):
@@ -217,30 +224,20 @@ Notes:
 - If a permission is missing, that part of the collection prints a warning and
   the whole file falls back to sample or export mode.
 
-To use real export files, put them in a folder with the same file names and
-field names as `evidence/`. Then run:
-
-```bash
-python3 collect.py --exports-dir exports
-```
-
-A missing export file falls back to the sample file. Use `--out <dir>` to
-write the snapshot to a folder you choose.
-
 Limits of the collector:
 
-- Live GitHub reads only what the token can see. If the API refuses a call,
-the setting counts as not enabled, and the collector prints a warning and
-stores it in the manifest.
-- Live AWS reads only what the credentials can see. A missing AWS CLI, a
-missing permission, or a failed call makes that file fall back to sample or
-export mode, with a warning in the manifest. Tags drive the checks; buckets
-and groups without tags get safe defaults, so the result may differ from a
-hand-curated export.
-- AWS, Okta, and the other providers have no live API adapter here. Use
-export mode for them.
-- A hash proves the snapshot file did not change after collection. It does
-not prove the source system was correct.
+- Live GitHub reads only what the token can see. If the API refuses a call, the
+  setting counts as not enabled, and the collector prints a warning and stores
+  it in the manifest.
+- Live AWS reads only what the credentials can see. A missing AWS CLI, a missing
+  permission, or a failed call makes that file fall back to sample or export
+  mode, with a warning in the manifest. Tags drive the checks; buckets and
+  groups without tags get safe defaults, so the result may differ from a
+  hand-curated export.
+- AWS, Okta, and the other providers have no live API adapter here beyond what
+  is listed above. Use export mode for them.
+- A hash proves the snapshot file did not change after collection. It does not
+  prove the source system was correct.
 
 ## What the checks test
 
@@ -257,6 +254,7 @@ not prove the source system was correct.
 | Logging and backup | CCM-22, CCM-23 | `logging_backup.json` | CloudTrail in all regions, a locked log archive, point-in-time recovery, backup locks, and a restore test within 90 days |
 
 A few words used above:
+
 - **MFA** means multi-factor authentication. A user signs in with a password
   and a second proof, like a code on a phone.
 - **NRIC** is the national ID number in Singapore.
@@ -277,6 +275,7 @@ The run on 17 December 2026 gave this result:
   score. Only RISK-013 stayed at Low.
 
 The failed checks match the story in the company profile:
+
 - 14 Singapore portals still use NRIC numbers to log users in.
 - A data science bucket holds KYC images with no encryption and no approval.
 - Two staging buckets have no encryption. This repeats a past audit finding.
@@ -427,7 +426,8 @@ You can use the same checks on a real or practice environment. Put real export
 files in a folder and run `collect.py --exports-dir <folder>`, keeping the same
 field names. Or replace one file in `evidence/` and run `ccm.py`. The checks do
 not need to change. GitHub repo settings can be collected live with
-`collect.py --github-org <org>`.
+`collect.py --github-org <org>`. AWS storage and network settings can be
+collected live with `collect.py --aws`.
 
 Start with `okta_identity.json`, `github_org.json`, and `aws_storage.json`.
 These match the controls that managers ask about most.
@@ -455,7 +455,8 @@ These match the controls that managers ask about most.
 
 - The bundled evidence is made up. It shows how the method works, not the state
   of a real cloud account. A snapshot collected live from GitHub shows only
-  what the API token could read.
+  what the API token could read. A snapshot collected live from AWS shows only
+  what the credentials could read.
 - A PASS means the sampled evidence met the rule on that date. It is not an
   audit opinion.
 - The re-scoring rule is simple and always gives the same result. It is not
