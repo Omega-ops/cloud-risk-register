@@ -136,7 +136,7 @@ The collector has three modes:
 |---|---|---|
 | `sample` | The bundled synthetic files in `evidence/` | Practice, demos, no accounts |
 | `export` | Provider export JSON files in a folder you name with `--exports-dir` | You exported data from Okta, AWS, or an HR system |
-| `live` | The GitHub REST API, for `github_org` only | You want real repo settings from a GitHub org |
+| `live` | The GitHub REST API, for `github_org`, and the AWS CLI, for `aws_storage` and `aws_network` | You want real repo or cloud settings |
 
 To collect GitHub repo settings live:
 
@@ -146,8 +146,23 @@ GITHUB_TOKEN=... python3 collect.py --github-org your-org
 
 The token needs read access to the org and its repo settings. If
 `GITHUB_TOKEN` is not set, the collector also tries the token from the `gh`
-command line tool. With no token it can read public repos only. The other
-eight files stay in sample or export mode.
+command line tool. With no token it can read public repos only.
+
+To collect AWS storage and network settings live (needs the AWS CLI and valid
+credentials, for example via `aws configure` or `AWS_PROFILE`):
+
+```bash
+python3 collect.py --aws
+python3 collect.py --aws --aws-profile arkapay-prod
+```
+
+This reads S3 buckets, RDS instances, KMS keys, security groups, GuardDuty,
+and WAF across the three ArkaPay regions. Tags on buckets and security groups
+(`Environment`, `Owner`, `HoldsKycImages`, `ApprovedKycExportTarget`,
+`DeclaredResidency`, `HoldsEuPersonalData`, `Purpose`) drive the checks; buckets
+and groups without tags get safe defaults. If the AWS CLI is missing or a call
+fails, those two files fall back to sample or export mode. The other eight
+files stay in sample or export mode.
 
 To use real export files, put them in a folder with the same file names and
 field names as `evidence/`. Then run:
@@ -164,6 +179,11 @@ Limits of the collector:
 - Live GitHub reads only what the token can see. If the API refuses a call,
 the setting counts as not enabled, and the collector prints a warning and
 stores it in the manifest.
+- Live AWS reads only what the credentials can see. A missing AWS CLI, a
+missing permission, or a failed call makes that file fall back to sample or
+export mode, with a warning in the manifest. Tags drive the checks; buckets
+and groups without tags get safe defaults, so the result may differ from a
+hand-curated export.
 - AWS, Okta, and the other providers have no live API adapter here. Use
 export mode for them.
 - A hash proves the snapshot file did not change after collection. It does
