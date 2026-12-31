@@ -51,8 +51,7 @@ The register includes the four seed risks from the company profile
 (RISK-001 to RISK-004).
 
 **2. The control list.** A control is a safeguard that lowers a risk. The list
-has 27 controls. Each control maps to free frameworks. A framework is a
-published set of good practices. The controls map to:
+has 27 controls, each mapped to free frameworks:
 
 - MAS Cyber Hygiene Notice (FSM-N06, formerly Notice 655), areas 4.1 to 4.6
 - MAS Technology Risk Management Guidelines
@@ -61,12 +60,10 @@ published set of good practices. The controls map to:
 - India DPDP Act, GDPR, and Singapore PDPA
 - NIST CSF 2.0, CIS Controls v8, and PCI DSS v4.0
 
-**3. The CCM checks.** CCM means continuous controls monitoring. These are
-checks that a computer runs again and again, not once a year. The 23 checks in
-`ccm.py` read 10 evidence files in `evidence/`. Evidence is proof. Here, each
-evidence file is a JSON file. JSON is a plain text format that stores data in
-labeled fields. A JSON file looks like an export from Okta, GitHub, AWS, or
-the vendor list. Each check sets its control to PASS or FAIL.
+**3. The CCM checks.** CCM means continuous controls monitoring: checks a
+computer runs again and again, not once a year. The 23 checks in `ccm.py` read
+10 evidence files in `evidence/`. Each file is JSON, like an export from Okta,
+GitHub, AWS, or a vendor list. Each check sets its control to PASS or FAIL.
 
 **4. Re-scoring the risks.** A risk score is only true if the controls work.
 So the tool scores each risk again. When a mapped control fails a check, the
@@ -79,8 +76,7 @@ risk goes up:
 The report then shows where the planned score was too low.
 
 **5. The reports.** The script writes a Markdown report, three CSV files, and
-an Excel workbook. Markdown is a plain text format that reads well on GitHub.
-CSV is a simple table file that any spreadsheet can open.
+an Excel workbook.
 
 ## What is in each file
 
@@ -104,11 +100,10 @@ Open a terminal in the project folder. Type:
 python3 ccm.py
 ```
 
-You need Python 3.8 or newer. The script reads the data and evidence files. It
-runs the 23 checks. It writes new files into `reports/`. It also prints a short
-table on the screen. The table shows one line for each check: PASS or FAIL, the
-check ID, the area, and a short result. At the end it prints the totals. On
-the current data it prints 8 PASS and 15 FAIL checks.
+You need Python 3.8 or newer. It reads the data and evidence files, runs the 23 checks, and writes new files
+into `reports/`. It also prints one line per check (PASS or FAIL, check ID,
+area, short result) and the totals. On the current data it prints 8 PASS and
+15 FAIL.
 
 You can run it as often as you like. Each run replaces the files in `reports/`.
 Your data files do not change.
@@ -117,9 +112,8 @@ Your data files do not change.
 
 The checks read evidence files. `collect.py` is the tool that gathers them. It
 adds where each file came from, the mode, and the time to each file. Then it
-writes a dated snapshot folder with a `manifest.json`. The manifest lists a
-SHA-256 hash for each file. A hash is a short fingerprint. If one byte of the
-file changes, the hash changes.
+writes a dated snapshot folder with a `manifest.json`. The manifest lists a SHA-256 hash for each file. If one byte changes, the
+hash changes.
 
 Run the collector on the bundled sample data:
 
